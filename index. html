@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3f"><title>Hurghada | Everything in One Place</title>
+<style>
+:root{--navy:#102b3f;--sea:#087e8b;--teal:#16a6a1;--sand:#f2c879;--bg:#f4f7f6;--ink:#18313d;--muted:#657a82;--line:#e1e9e8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}.wrap{width:min(1120px,calc(100% - 30px));margin:auto}header{background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:22px;font-weight:900;color:var(--navy);text-decoration:none}.brand i{font-style:normal;background:var(--sea);color:white;border-radius:12px;padding:7px 11px;margin-inline-end:8px}.nav a{color:var(--ink);text-decoration:none;margin:0 8px;font-weight:650}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--sea);color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:var(--navy)}select,input,textarea{border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink)}.hero{background:linear-gradient(100deg,#0b263bdc,#087e8bcc),url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=80') center/cover;color:white;padding:75px 0}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.08;max-width:760px;margin:12px 0}.hero p{font-size:18px;max-width:650px;color:#e4eff0}.search{display:flex;gap:8px;max-width:680px;background:white;padding:8px;border-radius:15px}.search input{flex:1;border:0;min-width:0}.section{padding:48px 0}.section h2{font-size:30px;color:var(--navy);margin:0 0 8px}.muted{color:var(--muted)}.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}.cat{background:white;border:1px solid var(--line);border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer;font-weight:750}.cat b{display:block;font-size:25px;margin-bottom:8px}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#e8f3f1;padding:24px;border-radius:18px}.features div{font-weight:750}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.tools input{flex:1;min-width:180px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}.card img{width:100%;height:180px;object-fit:cover}.body{padding:15px}.body h3{margin:0 0 6px;color:var(--navy)}.body p{font-size:13px;color:var(--muted);min-height:40px}.meta{display:flex;justify-content:space-between;gap:8px;font-weight:750;color:var(--sea)}.actions{display:flex;gap:8px;margin-top:12px}.actions a{flex:1;text-align:center;font-size:12px;padding:9px}.banner{background:linear-gradient(110deg,var(--navy),var(--sea));color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.banner h2{color:white}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:white;padding:20px;border-radius:16px;border:1px solid var(--line)}footer{background:#0c2638;color:#dce8e9;padding:35px 0;margin-top:40px}.modal{display:none;position:fixed;inset:0;background:#001a29bb;z-index:20;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.panel{background:white;border-radius:20px;padding:22px;width:min(620px,100%);max-height:90vh;overflow:auto}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-weight:700;font-size:13px}.field textarea{min-height:85px}.formend{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}.notice{font-size:12px;color:var(--muted);grid-column:1/-1}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:12px;display:none;z-index:30}.toast.show{display:block}[dir=rtl]body{text-align:right}@media(max-width:850px){.cats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}@media(max-width:560px){.cats{grid-template-columns:repeat(2,1fr)}.cards,.steps{grid-template-columns:1fr}.hero{padding:55px 0}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search button{width:100%}.banner{display:block}.form{grid-template-columns:1fr}.field.full,.formend,.notice{grid-column:1}.nav{height:64px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#"><i>H</i>HURGHADA</a><nav><a href="#explore" data-t="explore">Explore</a><a href="#listings" data-t="market">Marketplace</a><a href="#how" data-t="how">How it works</a></nav><div><select id="lang" aria-label="Language"><option value="en">🇬🇧 English</option><option value="ar">🇪🇬 العربية</option><option value="hi">🇮🇳 हिन्दी</option><option value="zh">🇨🇳 中文</option><option value="ru">🇷🇺 Русский</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="vi">🇻🇳 Tiếng Việt</option></select> <button class="btn" onclick="openForm()" data-t="post">＋ Post an ad</button></div></div></header>
+<section class="hero"><div class="wrap"><small>DISCOVER • STAY • EXPERIENCE • TRADE</small><h1 data-t="hero">Everything you need in Hurghada.</h1><p data-t="intro">Hotels, trips, flights, products and local services — all in one place.</p><div class="search"><input id="mainSearch" placeholder="What are you looking for?"><button class="btn" onclick="searchNow()" data-t="search">Search</button></div></div></section>
+<main class="wrap"><section class="section" id="explore"><h2 data-t="categories">Explore by category</h2><p class="muted" data-t="catintro">A local marketplace and city guide, open to everyone.</p><div class="cats"><div class="cat" onclick="filterCategory('Hotels')"><b>🏨</b><span data-t="hotels">Hotels</span></div>
+<div class="cat" onclick="filterCategory('Flights')"><b>✈️</b><span data-t="flights">Flights</span></div>
+<div class="cat" onclick="filterCategory('Trips')"><b>🚤</b><span data-t="trips">Trips</span></div>
+<div class="cat" onclick="filterCategory('Real Estate')"><b>🏠</b><span data-t="realestate">Real Estate</span></div>
+<div class="cat" onclick="filterCategory('Cars')"><b>🚗</b><span data-t="cars">Cars</span></div>
+<div class="cat" onclick="filterCategory('Shopping')"><b>🛍️</b><span data-t="shopping">Shopping</span></div>
+<div class="cat" onclick="filterCategory('Restaurants')"><b>🍽️</b><span data-t="food">Restaurants</span></div>
+<div class="cat" onclick="filterCategory('Services')"><b>🛠️</b><span data-t="services">Services</span></div>
+<div class="cat" onclick="filterCategory('Activities')"><b>🤿</b><span data-t="activities">Activities</span></div>
+<div class="cat" onclick="filterCategory('Other')"><b>📦</b><span data-t="other">Other items</span></div>
+</div></section>
+
+<section class="section">
+<div class="features">
+<div>🌍 <span data-t="local">Local discovery</span></div>
+<div>📢 <span data-t="ads">Post your ads</span></div>
+<div>💬 <span data-t="contact">Contact sellers</span></div>
+<div>⭐ <span data-t="free">Easy to use</span></div>
+</div></section>
+
+<section class="section" id="listings">
+<h2 data-t="latest">Latest listings</h2>
+<p class="muted" data-t="latestintro">Discover what people are offering in Hurghada.</p>
+<div class="tools">
+<input id="filterSearch" placeholder="Search listings..." oninput="renderListings()">
+<select id="categoryFilter" onchange="renderListings()">
+<option value="">All categories</option>
+<option>Hotels</option><option>Flights</option><option>Trips</option>
+<option>Real Estate</option><option>Cars</option><option>Shopping</option>
+<option>Restaurants</option><option>Services</option><option>Activities</option><option>Other</option>
+</select>
+<select id="sortFilter" onchange="renderListings()">
+<option value="new">Newest first</option>
+<option value="low">Price: low to high</option>
+<option value="high">Price: high to low</option>
+</select>
+</div>
+<div class="cards" id="listingCards"></div>
+</section>
+
+<section class="section" id="how">
+<div class="banner">
+<div><h2 data-t="banner">Have something to offer?</h2>
+<p data-t="bannertext">Reach people looking for products and services in Hurghada.</p></div>
+<button class="btn" onclick="openForm()" data-t="postfree">Post your ad</button>
+</div>
+</section>
+
+<section class="section">
+<h2 data-t="howtitle">How it works</h2>
+<div class="steps">
+<div class="step"><h3>① <span data-t="step1">Explore</span></h3><p data-t="step1text">Browse hotels, trips, products and local services.</p></div>
+<div class="step"><h3>② <span data-t="step2">Post</span></h3><p data-t="step2text">Add your listing with a photo and details.</p></div>
+<div class="step"><h3>③ <span data-t="step3">Connect</span></h3><p data-t="step3text">Contact the advertiser directly.</p></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<strong>HURGHADA</strong>
+<p data-t="footer">Your local guide to everything in Hurghada.</p>
+<small>© 2026 Hurghada</small>
+</div></footer>
+
+<div class="modal" id="adModal">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 data-t="newad">Create a listing</h2>
+<button class="btn alt" onclick="closeForm()">✕</button>
+</div>
+<form class="form" id="adForm">
+<div class="field full"><label data-t="titlelabel">Ad title *</label><input name="title" required maxlength="80" placeholder="What are you offering?"></div>
+<div class="field"><label data-t="categorylabel">Category *</label>
+<select name="category" required>
+<option value="">Choose category</option>
+<option>Hotels</option><option>Flights</option><option>Trips</option>
+<option>Real Estate</option><option>Cars</option><option>Shopping</option>
+<option>Restaurants</option><option>Services</option><option>Activities</option><option>Other</option>
+</select></div>
+<div class="field"><label data-t="pricelabel">Price (EGP)</label><input name="price" type="number" min="0" placeholder="Price"></div>
+<div class="field full"><label data-t="descriptionlabel">Description *</label><textarea name="description" required maxlength="1000" placeholder="Describe your offer..."></textarea></div>
+<div class="field"><label data-t="locationlabel">Location</label><input name="location" placeholder="Hurghada"></div>
+<div class="field"><label data-t="phonelabel">WhatsApp number *</label><input name="phone" required type="tel" placeholder="201xxxxxxxxx"></div>
+<div class="field full"><label data-t="imagelabel">Photo (optional)</label><input name="photo" type="url" placeholder="Image URL (https://...)"></div>
+<p class="notice" data-t="notice">Demo version: listings are saved only in this browser. Contact details are provided by the advertiser.</p>
+<div class="formend">
+<button type="button" class="btn alt" onclick="closeForm()" data-t="cancel">Cancel</button>
+<button type="submit" class="btn" data-t="publish">Publish listing</button>
+</div>
+</form>
+</div></div>
+<div class="toast" id="toast"></div><script>
+const translations = {
+en:{
+explore:"Explore",market:"Marketplace",how:"How it works",post:"Post an Ad",
+hero:"Discover Hurghada. Find what you need.",
+intro:"Hotels, trips, shopping and local services — all in one place.",
+search:"Search Hurghada...",categories:"Explore by category",
+hotels:"Hotels",flights:"Flights",trips:"Trips",realestate:"Real Estate",
+cars:"Cars",shopping:"Shopping",food:"Food",services:"Services",
+activities:"Activities",other:"Other",local:"Local Marketplace",
+ads:"Latest Ads",contact:"Contact",free:"Free to post",
+latest:"Latest listings",latestintro:"Discover what's available in Hurghada.",
+banner:"Have something to sell?",bannertext:"Reach people in Hurghada.",
+postfree:"Post your ad for free",howtitle:"How it works",
+step1:"Create your ad",step1text:"Add a title, description and contact details.",
+step2:"Publish",step2text:"Your listing appears in the marketplace.",
+step3:"Get contacted",step3text:"Interested people contact you directly.",
+footer:"Your guide to Hurghada",newad:"Post a new ad",
+titlelabel:"Ad title",categorylabel:"Category",pricelabel:"Price (EGP)",
+descriptionlabel:"Description",locationlabel:"Location",
+phonelabel:"Phone number",imagelabel:"Image URL (optional)",
+notice:"Make sure your details are correct.",
+cancel:"Cancel",publish:"Publish ad"
+},
+ar:{
+explore:"استكشف",market:"السوق",how:"كيف يعمل",post:"أضف إعلانك",
+hero:"اكتشف الغردقة واعثر على ما تحتاجه",
+intro:"فنادق ورحلات وتسوق وخدمات محلية في مكان واحد.",
+search:"ابحث في الغردقة...",categories:"استكشف الأقسام",
+hotels:"فنادق",flights:"رحلات طيران",trips:"رحلات",realestate:"عقارات",
+cars:"سيارات",shopping:"تسوق",food:"مطاعم",services:"خدمات",
+activities:"أنشطة",other:"أخرى",local:"السوق المحلي",
+ads:"أحدث الإعلانات",contact:"تواصل",free:"إضافة إعلان مجاناً",
+latest:"أحدث الإعلانات",latestintro:"اكتشف المتاح في الغردقة.",
+banner:"عندك حاجة للبيع؟",bannertext:"اعرضها للناس في الغردقة.",
+postfree:"أضف إعلانك مجاناً",howtitle:"كيف يعمل التطبيق",
+step1:"أنشئ إعلانك",step1text:"أضف العنوان والوصف وبيانات التواصل.",
+step2:"انشر إعلانك",step2text:"سيظهر إعلانك في السوق.",
+step3:"استقبل التواصل",step3text:"المهتمون سيتواصلون معك مباشرة.",
+footer:"دليلك إلى الغردقة",newad:"إضافة إعلان جديد",
+titlelabel:"عنوان الإعلان",categorylabel:"القسم",pricelabel:"السعر بالجنيه",
+descriptionlabel:"الوصف",locationlabel:"الموقع",
+phonelabel:"رقم الهاتف",imagelabel:"رابط الصورة (اختياري)",
+notice:"تأكد من صحة بيانات الإعلان.",
+cancel:"إلغاء",publish:"نشر الإعلان"
+},
+hi:{explore:"खोजें",market:"बाज़ार",how:"कैसे काम करता है",post:"विज्ञापन जोड़ें",hotels:"होटल",flights:"उड़ानें",trips:"यात्राएँ",services:"सेवाएँ",shopping:"खरीदारी",food:"भोजन",publish:"विज्ञापन प्रकाशित करें",cancel:"रद्द करें"},
+zh:{explore:"探索",market:"市场",how:"使用方法",post:"发布广告",hotels:"酒店",flights:"航班",trips:"旅行",services:"服务",shopping:"购物",food:"美食",publish:"发布广告",cancel:"取消"},
+ru:{explore:"Обзор",market:"Рынок",how:"Как это работает",post:"Добавить объявление",hotels:"Отели",flights:"Авиабилеты",trips:"Поездки",services:"Услуги",shopping:"Покупки",food:"Еда",publish:"Опубликовать",cancel:"Отмена"},
+fr:{explore:"Explorer",market:"Marché",how:"Comment ça marche",post:"Publier une annonce",hotels:"Hôtels",flights:"Vols",trips:"Excursions",services:"Services",shopping:"Shopping",food:"Restaurants",publish:"Publier",cancel:"Annuler"},
+de:{explore:"Entdecken",market:"Marktplatz",how:"So funktioniert es",post:"Anzeige erstellen",hotels:"Hotels",flights:"Flüge",trips:"Ausflüge",services:"Dienstleistungen",shopping:"Einkaufen",food:"Essen",publish:"Anzeige veröffentlichen",cancel:"Abbrechen"},
+es:{explore:"Explorar",market:"Mercado",how:"Cómo funciona",post:"Publicar anuncio",hotels:"Hoteles",flights:"Vuelos",trips:"Excursiones",services:"Servicios",shopping:"Compras",food:"Comida",publish:"Publicar anuncio",cancel:"Cancelar"},
+it:{explore:"Esplora",market:"Mercato",how:"Come funziona",post:"Pubblica annuncio",hotels:"Hotel",flights:"Voli",trips:"Escursioni",services:"Servizi",shopping:"Shopping",food:"Cibo",publish:"Pubblica annuncio",cancel:"Annulla"},
+vi:{explore:"Khám phá",market:"Chợ",how:"Cách hoạt động",post:"Đăng quảng cáo",hotels:"Khách sạn",flights:"Chuyến bay",trips:"Chuyến đi",services:"Dịch vụ",shopping:"Mua sắm",food:"Ẩm thực",publish:"Đăng tin",cancel:"Hủy"}
+};
+
+const sampleListings = [];
+let listings = [];
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function loadListings(){
+  try {
+    const saved = JSON.parse(localStorage.getItem("hurghada_listings") || "[]");
+    listings = Array.isArray(saved) ? saved : [];
+  } catch(e) {
+    listings = [];
+  }
+  renderListings();
+}
+
+function renderListings(){
+  const container = document.getElementById("listingCards");
+  if(!container) return;
+
+  const search = (document.getElementById("filterSearch")?.value || "").toLowerCase();
+  const category = document.getElementById("categoryFilter")?.value || "";
+  const sort = document.getElementById("sortFilter")?.value || "newest";
+
+  let results = listings.filter(item => {
+    const text = [item.title,item.description,item.location,item.category].join(" ").toLowerCase();
+    return text.includes(search) && (!category || item.category === category);
+  });
+
+  if(sort === "low") results.sort((a,b) => Number(a.price || 0) - Number(b.price || 0));
+  else if(sort === "high") results.sort((a,b) => Number(b.price || 0) - Number(a.price || 0));
+  else results.sort((a,b) => b.created - a.created);
+
+  if(!results.length){
+    container.innerHTML = '<div class="empty-state">No listings yet. Be the first to post an ad!</div>';
+    return;
+  }
+
+  container.innerHTML = results.map(item => {
+    const phone = String(item.phone || "").replace(/\D/g,"");
+    const image = item.image && /^https?:\/\//i.test(item.image)
+      ? escapeHTML(item.image)
+      : "";
+    return `
+      <article class="listing-card">
+        ${image ? `<img src="${image}" alt="" loading="lazy">` : ""}
+        <div class="listing-content">
+          <span class="listing-category">${escapeHTML(item.category)}</span>
+          <h3>${escapeHTML(item.title)}</h3>
+          <p>${escapeHTML(item.description)}</p>
+          <p>📍 ${escapeHTML(item.location)}</p>
+          <strong>${item.price ? "EGP " + escapeHTML(item.price) : "Contact for price"}</strong>
+          <a class="contact-link" href="https://wa.me/${phone}" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function searchNow(){
+  const main = document.getElementById("mainSearch");
+  const filter = document.getElementById("filterSearch");
+  if(main && filter) filter.value = main.value;
+  renderListings();
+  document.getElementById("listings")?.scrollIntoView({behavior:"smooth"});
+}
+
+function filterCategory(category){
+  const filter = document.getElementById("categoryFilter");
+  if(filter) filter.value = category;
+  renderListings();
+  document.getElementById("listings")?.scrollIntoView({behavior:"smooth"});
+}
+
+function openForm(){
+  document.getElementById("adModal")?.classList.add("show");
+}
+
+function closeForm(){
+  document.getElementById("adModal")?.classList.remove("show");
+}
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  if(!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3000);
+}
+
+function changeLanguage(lang){
+  const dictionary = translations[lang] || translations.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-t]").forEach(element => {
+    const key = element.getAttribute("data-t");
+    if(dictionary[key]) element.textContent = dictionary[key];
+    else if(translations.en[key]) element.textContent = translations.en[key];
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadListings();
+
+  document.getElementById("lang")?.addEventListener("change", e => {
+    changeLanguage(e.target.value);
+  });
+
+  ["filterSearch","categoryFilter","sortFilter"].forEach(id => {
+    document.getElementById(id)?.addEventListener("input", renderListings);
+    document.getElementById(id)?.addEventListener("change", renderListings);
+  });
+
+  const form = document.getElementById("adForm");
+  form?.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const phone = String(data.get("phone") || "").replace(/\D/g,"");
+
+    if(phone.length < 7){
+      showToast("Please enter a valid phone number.");
+      return;
+    }
+
+    const item = {
+      title:String(data.get("title") || "").trim(),
+      category:String(data.get("category") || ""),
+      price:String(data.get("price") || "").trim(),
+      description:String(data.get("description") || "").trim(),
+      location:String(data.get("location") || "").trim(),
+      phone:phone,
+      image:String(data.get("photo") || "").trim(),
+      created:Date.now()
+    };
+
+    if(!item.title || !item.description || !item.location){
+      showToast("Please complete the required fields.");
+      return;
+    }
+
+    listings.unshift(item);
+    try {
+      localStorage.setItem("hurghada_listings", JSON.stringify(listings));
+    } catch(e) {
+      listings.shift();
+      showToast("Storage is full. Please try a smaller image URL.");
+      return;
+    }
+
+    form.reset();
+    closeForm();
+    renderListings();
+    showToast("Your ad has been published on this device!");
+  });
+
+  document.getElementById("adModal")?.addEventListener("click", event => {
+    if(event.target.id === "adModal") closeForm();
+  });
+
+  changeLanguage(document.getElementById("lang")?.value || "en");
+});
+</script>
+</body>
+</html>
