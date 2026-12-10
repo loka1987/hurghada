@@ -1,321 +1,486 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3f"><title>Hurghada | Everything in One Place</title>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b3f">
+<meta name="description" content="HURGHADA — discover hotels, trips, shopping, properties and local services in Hurghada.">
+<title>HURGHADA | Everything in One Place</title>
 <style>
-:root{--navy:#102b3f;--sea:#087e8b;--teal:#16a6a1;--sand:#f2c879;--bg:#f4f7f6;--ink:#18313d;--muted:#657a82;--line:#e1e9e8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}.wrap{width:min(1120px,calc(100% - 30px));margin:auto}header{background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:22px;font-weight:900;color:var(--navy);text-decoration:none}.brand i{font-style:normal;background:var(--sea);color:white;border-radius:12px;padding:7px 11px;margin-inline-end:8px}.nav a{color:var(--ink);text-decoration:none;margin:0 8px;font-weight:650}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--sea);color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:var(--navy)}select,input,textarea{border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink)}.hero{background:linear-gradient(100deg,#0b263bdc,#087e8bcc),url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=80') center/cover;color:white;padding:75px 0}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.08;max-width:760px;margin:12px 0}.hero p{font-size:18px;max-width:650px;color:#e4eff0}.search{display:flex;gap:8px;max-width:680px;background:white;padding:8px;border-radius:15px}.search input{flex:1;border:0;min-width:0}.section{padding:48px 0}.section h2{font-size:30px;color:var(--navy);margin:0 0 8px}.muted{color:var(--muted)}.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}.cat{background:white;border:1px solid var(--line);border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer;font-weight:750}.cat b{display:block;font-size:25px;margin-bottom:8px}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#e8f3f1;padding:24px;border-radius:18px}.features div{font-weight:750}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.tools input{flex:1;min-width:180px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}.card img{width:100%;height:180px;object-fit:cover}.body{padding:15px}.body h3{margin:0 0 6px;color:var(--navy)}.body p{font-size:13px;color:var(--muted);min-height:40px}.meta{display:flex;justify-content:space-between;gap:8px;font-weight:750;color:var(--sea)}.actions{display:flex;gap:8px;margin-top:12px}.actions a{flex:1;text-align:center;font-size:12px;padding:9px}.banner{background:linear-gradient(110deg,var(--navy),var(--sea));color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.banner h2{color:white}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:white;padding:20px;border-radius:16px;border:1px solid var(--line)}footer{background:#0c2638;color:#dce8e9;padding:35px 0;margin-top:40px}.modal{display:none;position:fixed;inset:0;background:#001a29bb;z-index:20;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.panel{background:white;border-radius:20px;padding:22px;width:min(620px,100%);max-height:90vh;overflow:auto}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-weight:700;font-size:13px}.field textarea{min-height:85px}.formend{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}.notice{font-size:12px;color:var(--muted);grid-column:1/-1}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:12px;display:none;z-index:30}.toast.show{display:block}[dir=rtl]body{text-align:right}@media(max-width:850px){.cats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}@media(max-width:560px){.cats{grid-template-columns:repeat(2,1fr)}.cards,.steps{grid-template-columns:1fr}.hero{padding:55px 0}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search button{width:100%}.banner{display:block}.form{grid-template-columns:1fr}.field.full,.formend,.notice{grid-column:1}.nav{height:64px}}
-</style></head>
+:root{--navy:#102b3f;--sea:#087e8b;--teal:#16a6a1;--sand:#f2c879;--bg:#f4f7f6;--ink:#18313d;--muted:#657a82;--line:#e1e9e8;--white:#fff;--shadow:0 10px 30px rgba(16,43,63,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+header{background:rgba(255,255,255,.97);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:21px;font-weight:900;color:var(--navy);text-decoration:none;white-space:nowrap}
+.brand-mark{font-style:normal;background:var(--sea);color:white;border-radius:12px;padding:6px 10px;margin-inline-end:8px}
+.nav nav{display:flex;align-items:center;gap:18px}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:650}
+.nav nav a:hover{color:var(--sea)}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--sea);color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s,background .15s}
+.btn:hover{background:#066c77;transform:translateY(-1px)}
+.btn.alt{background:var(--navy)}
+.btn.light{background:#e8f3f1;color:var(--navy)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2c879;outline-offset:2px}
+select,input,textarea{border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink);width:100%;min-width:0}
+.hero{background:linear-gradient(100deg,rgba(11,38,59,.88),rgba(8,126,139,.72)),url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=80') center/cover;color:white;padding:76px 0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#f8d995}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.08;max-width:760px;margin:13px 0}
+.hero p{font-size:18px;max-width:650px;color:#e4eff0;margin:0 0 22px}
+.search{display:flex;gap:8px;max-width:680px;background:white;padding:8px;border-radius:15px;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;min-width:0}
+.search input:focus{outline:0}
+.section{padding:48px 0}
+.section h2{font-size:30px;color:var(--navy);margin:0 0 8px;line-height:1.2}
+.muted{color:var(--muted);margin-top:5px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.cat{background:white;border:1px solid var(--line);border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer;font-weight:750;color:var(--ink);transition:.18s}
+.cat:hover,.cat.active{border-color:var(--teal);background:#eaf6f4;transform:translateY(-2px)}
+.cat b{display:block;font-size:26px;margin-bottom:7px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#e8f3f1;padding:24px;border-radius:18px}
+.features div{font-weight:750;color:var(--navy)}
+.tools{display:grid;grid-template-columns:1fr 210px 190px;gap:9px;margin:20px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.listing-card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 3px 12px rgba(16,43,63,.035);display:flex;flex-direction:column;min-width:0}
+.listing-card img{width:100%;height:190px;object-fit:cover;background:#e8f3f1}
+.listing-placeholder{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#e8f3f1,#d5e9e6);font-size:48px}
+.listing-content{padding:16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.listing-category{display:inline-block;background:#e8f3f1;color:#087e8b;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800}
+.listing-content h3{margin:10px 0 4px;color:var(--navy);font-size:18px;overflow-wrap:anywhere}
+.listing-content p{font-size:13px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
+.listing-description{min-height:42px;white-space:pre-wrap}
+.listing-price{font-size:17px;color:var(--sea);font-weight:850;margin-top:8px}
+.contact-link{margin-top:13px;width:100%;text-align:center;background:#087e8b;color:white;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:750}
+.contact-link:hover{background:#066c77}
+.empty-state{grid-column:1/-1;background:white;border:1px dashed #b9ceca;border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
+.banner{background:linear-gradient(110deg,var(--navy),var(--sea));color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.banner h2{color:white;margin:0 0 7px}
+.banner p{margin:0;color:#e4eff0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:white;padding:20px;border-radius:16px;border:1px solid var(--line)}
+.step h3{color:var(--navy);margin-top:0}
+footer{background:#0c2638;color:#dce8e9;padding:35px 0;margin-top:40px}
+footer strong{font-size:20px;letter-spacing:1px}
+footer p{color:#c5d5d8}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,26,41,.72);z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.panel{background:white;border-radius:20px;padding:22px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.panel-head h2{margin:0;color:var(--navy)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:13px}
+.field textarea{min-height:95px;resize:vertical}
+.formend{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:5px}
+.notice{font-size:12px;color:var(--muted);grid-column:1/-1;margin:0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:12px;display:none;z-index:30;max-width:calc(100% - 30px);text-align:center;box-shadow:var(--shadow)}
+.toast.show{display:block}
+[dir=rtl] body{text-align:right}
+[dir=rtl] .listing-content{align-items:flex-start}
+@media(max-width:850px){.cats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}
+@media(max-width:600px){.cats{grid-template-columns:repeat(2,1fr)}.cards,.steps{grid-template-columns:1fr}.hero{padding:55px 0}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search button{width:100%}.banner{display:block}.banner .btn{margin-top:16px}.form{grid-template-columns:1fr}.field.full,.formend,.notice{grid-column:1}.nav{min-height:64px}.brand{font-size:18px}.nav-actions{gap:6px}.nav-actions select{max-width:112px;padding:9px 5px;font-size:12px}.nav-actions .btn{padding:9px 10px;font-size:12px}.tools{grid-template-columns:1fr}.section{padding:38px 0}.section h2{font-size:26px}}
+</style>
+</head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#"><i>H</i>HURGHADA</a><nav><a href="#explore" data-t="explore">Explore</a><a href="#listings" data-t="market">Marketplace</a><a href="#how" data-t="how">How it works</a></nav><div><select id="lang" aria-label="Language"><option value="en">🇬🇧 English</option><option value="ar">🇪🇬 العربية</option><option value="hi">🇮🇳 हिन्दी</option><option value="zh">🇨🇳 中文</option><option value="ru">🇷🇺 Русский</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="vi">🇻🇳 Tiếng Việt</option></select> <button class="btn" onclick="openForm()" data-t="post">＋ Post an ad</button></div></div></header>
-<section class="hero"><div class="wrap"><small>DISCOVER • STAY • EXPERIENCE • TRADE</small><h1 data-t="hero">Everything you need in Hurghada.</h1><p data-t="intro">Hotels, trips, flights, products and local services — all in one place.</p><div class="search"><input id="mainSearch" placeholder="What are you looking for?"><button class="btn" onclick="searchNow()" data-t="search">Search</button></div></div></section>
-<main class="wrap"><section class="section" id="explore"><h2 data-t="categories">Explore by category</h2><p class="muted" data-t="catintro">A local marketplace and city guide, open to everyone.</p><div class="cats"><div class="cat" onclick="filterCategory('Hotels')"><b>🏨</b><span data-t="hotels">Hotels</span></div>
-<div class="cat" onclick="filterCategory('Flights')"><b>✈️</b><span data-t="flights">Flights</span></div>
-<div class="cat" onclick="filterCategory('Trips')"><b>🚤</b><span data-t="trips">Trips</span></div>
-<div class="cat" onclick="filterCategory('Real Estate')"><b>🏠</b><span data-t="realestate">Real Estate</span></div>
-<div class="cat" onclick="filterCategory('Cars')"><b>🚗</b><span data-t="cars">Cars</span></div>
-<div class="cat" onclick="filterCategory('Shopping')"><b>🛍️</b><span data-t="shopping">Shopping</span></div>
-<div class="cat" onclick="filterCategory('Restaurants')"><b>🍽️</b><span data-t="food">Restaurants</span></div>
-<div class="cat" onclick="filterCategory('Services')"><b>🛠️</b><span data-t="services">Services</span></div>
-<div class="cat" onclick="filterCategory('Activities')"><b>🤿</b><span data-t="activities">Activities</span></div>
-<div class="cat" onclick="filterCategory('Other')"><b>📦</b><span data-t="other">Other items</span></div>
-</div></section>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><i class="brand-mark">M</i>HURGHADA</a>
+    <nav>
+      <a href="#explore" data-t="explore">Explore</a>
+      <a href="#listings" data-t="market">Marketplace</a>
+      <a href="#how" data-t="how">How it works</a>
+    </nav>
+    <div class="nav-actions">
+      <select id="lang" aria-label="Language">
+        <option value="en">🇬🇧 English</option><option value="ar">🇪🇬 العربية</option>
+        <option value="hi">🇮🇳 हिन्दी</option><option value="zh">🇨🇳 中文</option>
+        <option value="ru">🇷🇺 Русский</option><option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option><option value="es">🇪🇸 Español</option>
+        <option value="it">🇮🇹 Italiano</option><option value="vi">🇻🇳 Tiếng Việt</option>
+      </select>
+      <button class="btn" type="button" onclick="openForm()" data-t="post">＋ Post an ad</button>
+    </div>
+  </div>
+</header>
 
-<section class="section">
-<div class="features">
-<div>🌍 <span data-t="local">Local discovery</span></div>
-<div>📢 <span data-t="ads">Post your ads</span></div>
-<div>💬 <span data-t="contact">Contact sellers</span></div>
-<div>⭐ <span data-t="free">Easy to use</span></div>
-</div></section>
-
-<section class="section" id="listings">
-<h2 data-t="latest">Latest listings</h2>
-<p class="muted" data-t="latestintro">Discover what people are offering in Hurghada.</p>
-<div class="tools">
-<input id="filterSearch" placeholder="Search listings..." oninput="renderListings()">
-<select id="categoryFilter" onchange="renderListings()">
-<option value="">All categories</option>
-<option>Hotels</option><option>Flights</option><option>Trips</option>
-<option>Real Estate</option><option>Cars</option><option>Shopping</option>
-<option>Restaurants</option><option>Services</option><option>Activities</option><option>Other</option>
-</select>
-<select id="sortFilter" onchange="renderListings()">
-<option value="new">Newest first</option>
-<option value="low">Price: low to high</option>
-<option value="high">Price: high to low</option>
-</select>
-</div>
-<div class="cards" id="listingCards"></div>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="eyebrow">DISCOVER • STAY • EXPERIENCE • TRADE</div>
+    <h1 data-t="hero">Discover Hurghada. Find what you need.</h1>
+    <p data-t="intro">Hotels, trips, shopping and local services — all in one place.</p>
+    <div class="search">
+      <input id="mainSearch" type="search" data-ph="mainSearchPh" placeholder="What are you looking for?" aria-label="Search Hurghada">
+      <button class="btn" type="button" onclick="searchNow()" data-t="search">Search</button>
+    </div>
+  </div>
 </section>
 
-<section class="section" id="how">
-<div class="banner">
-<div><h2 data-t="banner">Have something to offer?</h2>
-<p data-t="bannertext">Reach people looking for products and services in Hurghada.</p></div>
-<button class="btn" onclick="openForm()" data-t="postfree">Post your ad</button>
-</div>
-</section>
+<main class="wrap">
+  <section class="section" id="explore">
+    <h2 data-t="categories">Explore by category</h2>
+    <p class="muted" data-t="catintro">A local marketplace and city guide, open to everyone.</p>
+    <div class="cats">
+      <button class="cat" type="button" onclick="filterCategory('Hotels',this)"><b>🏨</b><span data-t="hotels">Hotels</span></button>
+      <button class="cat" type="button" onclick="filterCategory('Flights',this)"><b>✈️</b><span data-t="flights">Flights</span></button>
+      <button class="cat" type="button" onclick="filterCategory('Trips',this)"><b>🚤</b><span data-t="trips">Trips</span></button>
+      <button class="cat" type="button" onclick="filterCategory('Real Estate',this)"><b>🏠</b><span data-t="realestate">Real Estate</span></button>
+      <button class="cat" type="button" onclick="filterCategory('Cars',this)"><b>🚗</b><span data-t="cars">Cars</span></button>
+      <button class="cat" type="button" onclick="filterCategory('Shopping',this)"><b>🛍️</b><span data-t="shopping">Shopping</span></button>
+      <button class="cat" type="button" onclick="filterCategory('Restaurants',this)"><b>🍽️</b><span data-t="food">Restaurants</span></button>
+      <button class="cat" type="button" onclick="filterCategory('Services',this)"><b>🛠️</b><span data-t="services">Services</span></button>
+      <button class="cat" type="button" onclick="filterCategory('Activities',this)"><b>🤿</b><span data-t="activities">Activities</span></button>
+      <button class="cat" type="button" onclick="filterCategory('Other',this)"><b>📦</b><span data-t="other">Other items</span></button>
+    </div>
+  </section>
 
-<section class="section">
-<h2 data-t="howtitle">How it works</h2>
-<div class="steps">
-<div class="step"><h3>① <span data-t="step1">Explore</span></h3><p data-t="step1text">Browse hotels, trips, products and local services.</p></div>
-<div class="step"><h3>② <span data-t="step2">Post</span></h3><p data-t="step2text">Add your listing with a photo and details.</p></div>
-<div class="step"><h3>③ <span data-t="step3">Connect</span></h3><p data-t="step3text">Contact the advertiser directly.</p></div>
-</div>
-</section>
+  <section class="section">
+    <div class="features">
+      <div>🌍 <span data-t="local">Local discovery</span></div>
+      <div>📢 <span data-t="ads">Post your ads</span></div>
+      <div>💬 <span data-t="contact">Contact sellers</span></div>
+      <div>⭐ <span data-t="free">Easy to use</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="listings">
+    <h2 data-t="latest">Latest listings</h2>
+    <p class="muted" data-t="latestintro">Discover what's available in Hurghada.</p>
+    <div class="tools">
+      <input id="filterSearch" type="search" data-ph="listingSearchPh" placeholder="Search listings..." aria-label="Search listings">
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="" data-t="allCategories">All categories</option>
+        <option>Hotels</option><option>Flights</option><option>Trips</option><option>Real Estate</option>
+        <option>Cars</option><option>Shopping</option><option>Restaurants</option><option>Services</option>
+        <option>Activities</option><option>Other</option>
+      </select>
+      <select id="sortFilter" aria-label="Sort listings">
+        <option value="new" data-t="newest">Newest first</option>
+        <option value="low" data-t="lowHigh">Price: low to high</option>
+        <option value="high" data-t="highLow">Price: high to low</option>
+      </select>
+    </div>
+    <div class="cards" id="listingCards" aria-live="polite"></div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="banner">
+      <div><h2 data-t="banner">Have something to sell?</h2><p data-t="bannertext">Reach people in Hurghada.</p></div>
+      <button class="btn light" type="button" onclick="openForm()" data-t="postfree">Post your ad for free</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-t="howtitle">How it works</h2>
+    <div class="steps">
+      <div class="step"><h3>① <span data-t="step1">Create your ad</span></h3><p data-t="step1text">Add a title, description and contact details.</p></div>
+      <div class="step"><h3>② <span data-t="step2">Publish</span></h3><p data-t="step2text">Your listing appears in the marketplace.</p></div>
+      <div class="step"><h3>③ <span data-t="step3">Get contacted</span></h3><p data-t="step3text">Interested people contact you directly.</p></div>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-<strong>HURGHADA</strong>
-<p data-t="footer">Your local guide to everything in Hurghada.</p>
-<small>© 2026 Hurghada</small>
-</div></footer>
+<footer><div class="wrap"><strong>HURGHADA</strong><p data-t="footer">Your guide to everything in Hurghada.</p><small>© <span id="year"></span> HURGHADA</small></div></footer>
 
-<div class="modal" id="adModal">
-<div class="panel">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h2 data-t="newad">Create a listing</h2>
-<button class="btn alt" onclick="closeForm()">✕</button>
+<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 id="modalTitle" data-t="newad">Post a new ad</h2>
+      <button class="btn alt" type="button" onclick="closeForm()" aria-label="Close">✕</button>
+    </div>
+    <form class="form" id="adForm">
+      <div class="field full"><label for="adTitle" data-t="titlelabel">Ad title *</label><input id="adTitle" name="title" required maxlength="80" placeholder="What are you offering?"></div>
+      <div class="field"><label for="adCategory" data-t="categorylabel">Category *</label>
+        <select id="adCategory" name="category" required>
+          <option value="" data-t="chooseCategory">Choose category</option>
+          <option>Hotels</option><option>Flights</option><option>Trips</option><option>Real Estate</option>
+          <option>Cars</option><option>Shopping</option><option>Restaurants</option><option>Services</option>
+          <option>Activities</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label for="adPrice" data-t="pricelabel">Price (EGP)</label><input id="adPrice" name="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Price"></div>
+      <div class="field full"><label for="adDescription" data-t="descriptionlabel">Description *</label><textarea id="adDescription" name="description" required maxlength="1000" placeholder="Describe your offer..."></textarea></div>
+      <div class="field"><label for="adLocation" data-t="locationlabel">Location *</label><input id="adLocation" name="location" required maxlength="100" value="Hurghada" placeholder="Hurghada"></div>
+      <div class="field"><label for="adPhone" data-t="phonelabel">WhatsApp number *</label><input id="adPhone" name="phone" required type="tel" inputmode="tel" maxlength="20" placeholder="201xxxxxxxxx"></div>
+      <div class="field full"><label for="adPhoto" data-t="imagelabel">Photo URL (optional)</label><input id="adPhoto" name="photo" type="url" maxlength="500" placeholder="https://example.com/photo.jpg"></div>
+      <p class="notice" data-t="notice">Demo version: ads are saved only in this browser. Never include sensitive personal information.</p>
+      <div class="formend">
+        <button type="button" class="btn alt" onclick="closeForm()" data-t="cancel">Cancel</button>
+        <button type="submit" class="btn" data-t="publish">Publish ad</button>
+      </div>
+    </form>
+  </div>
 </div>
-<form class="form" id="adForm">
-<div class="field full"><label data-t="titlelabel">Ad title *</label><input name="title" required maxlength="80" placeholder="What are you offering?"></div>
-<div class="field"><label data-t="categorylabel">Category *</label>
-<select name="category" required>
-<option value="">Choose category</option>
-<option>Hotels</option><option>Flights</option><option>Trips</option>
-<option>Real Estate</option><option>Cars</option><option>Shopping</option>
-<option>Restaurants</option><option>Services</option><option>Activities</option><option>Other</option>
-</select></div>
-<div class="field"><label data-t="pricelabel">Price (EGP)</label><input name="price" type="number" min="0" placeholder="Price"></div>
-<div class="field full"><label data-t="descriptionlabel">Description *</label><textarea name="description" required maxlength="1000" placeholder="Describe your offer..."></textarea></div>
-<div class="field"><label data-t="locationlabel">Location</label><input name="location" placeholder="Hurghada"></div>
-<div class="field"><label data-t="phonelabel">WhatsApp number *</label><input name="phone" required type="tel" placeholder="201xxxxxxxxx"></div>
-<div class="field full"><label data-t="imagelabel">Photo (optional)</label><input name="photo" type="url" placeholder="Image URL (https://...)"></div>
-<p class="notice" data-t="notice">Demo version: listings are saved only in this browser. Contact details are provided by the advertiser.</p>
-<div class="formend">
-<button type="button" class="btn alt" onclick="closeForm()" data-t="cancel">Cancel</button>
-<button type="submit" class="btn" data-t="publish">Publish listing</button>
-</div>
-</form>
-</div></div>
-<div class="toast" id="toast"></div><script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "hurghada_listings_v1";
+const categories = ["Hotels","Flights","Trips","Real Estate","Cars","Shopping","Restaurants","Services","Activities","Other"];
+
 const translations = {
 en:{
-explore:"Explore",market:"Marketplace",how:"How it works",post:"Post an Ad",
-hero:"Discover Hurghada. Find what you need.",
-intro:"Hotels, trips, shopping and local services — all in one place.",
-search:"Search Hurghada...",categories:"Explore by category",
-hotels:"Hotels",flights:"Flights",trips:"Trips",realestate:"Real Estate",
-cars:"Cars",shopping:"Shopping",food:"Food",services:"Services",
-activities:"Activities",other:"Other",local:"Local Marketplace",
-ads:"Latest Ads",contact:"Contact",free:"Free to post",
+explore:"Explore",market:"Marketplace",how:"How it works",post:"＋ Post an ad",
+hero:"Discover Hurghada. Find what you need.",intro:"Hotels, trips, shopping and local services — all in one place.",
+search:"Search",mainSearchPh:"What are you looking for?",listingSearchPh:"Search listings...",
+categories:"Explore by category",catintro:"A local marketplace and city guide, open to everyone.",
+hotels:"Hotels",flights:"Flights",trips:"Trips",realestate:"Real Estate",cars:"Cars",shopping:"Shopping",
+food:"Restaurants",services:"Services",activities:"Activities",other:"Other items",
+local:"Local discovery",ads:"Post your ads",contact:"Contact sellers",free:"Easy to use",
 latest:"Latest listings",latestintro:"Discover what's available in Hurghada.",
-banner:"Have something to sell?",bannertext:"Reach people in Hurghada.",
-postfree:"Post your ad for free",howtitle:"How it works",
-step1:"Create your ad",step1text:"Add a title, description and contact details.",
-step2:"Publish",step2text:"Your listing appears in the marketplace.",
-step3:"Get contacted",step3text:"Interested people contact you directly.",
-footer:"Your guide to Hurghada",newad:"Post a new ad",
-titlelabel:"Ad title",categorylabel:"Category",pricelabel:"Price (EGP)",
-descriptionlabel:"Description",locationlabel:"Location",
-phonelabel:"Phone number",imagelabel:"Image URL (optional)",
-notice:"Make sure your details are correct.",
-cancel:"Cancel",publish:"Publish ad"
+allCategories:"All categories",newest:"Newest first",lowHigh:"Price: low to high",highLow:"Price: high to low",
+banner:"Have something to sell?",bannertext:"Reach people in Hurghada.",postfree:"Post your ad for free",
+howtitle:"How it works",step1:"Create your ad",step1text:"Add a title, description and contact details.",
+step2:"Publish",step2text:"Your listing appears in the marketplace.",step3:"Get contacted",
+step3text:"Interested people contact you directly.",footer:"Your guide to everything in Hurghada.",
+newad:"Post a new ad",titlelabel:"Ad title *",categorylabel:"Category *",chooseCategory:"Choose category",
+pricelabel:"Price (EGP)",descriptionlabel:"Description *",locationlabel:"Location *",
+phonelabel:"WhatsApp number *",imagelabel:"Photo URL (optional)",
+notice:"Demo version: ads are saved only in this browser. Never include sensitive personal information.",
+cancel:"Cancel",publish:"Publish ad",empty:"No listings found. Be the first to post an ad!",
+contactWhatsApp:"Contact on WhatsApp",contactPrice:"Contact for price",invalidPhone:"Please enter a valid WhatsApp number.",
+invalidImage:"Please enter a valid image URL beginning with https:// or http://.",
+published:"Your ad was saved on this device.",storageError:"Could not save the ad. Your browser storage may be full.",
+searchEmpty:"No listings match your search."
 },
 ar:{
-explore:"استكشف",market:"السوق",how:"كيف يعمل",post:"أضف إعلانك",
-hero:"اكتشف الغردقة واعثر على ما تحتاجه",
-intro:"فنادق ورحلات وتسوق وخدمات محلية في مكان واحد.",
-search:"ابحث في الغردقة...",categories:"استكشف الأقسام",
-hotels:"فنادق",flights:"رحلات طيران",trips:"رحلات",realestate:"عقارات",
-cars:"سيارات",shopping:"تسوق",food:"مطاعم",services:"خدمات",
-activities:"أنشطة",other:"أخرى",local:"السوق المحلي",
-ads:"أحدث الإعلانات",contact:"تواصل",free:"إضافة إعلان مجاناً",
+explore:"استكشف",market:"السوق",how:"كيف يعمل",post:"＋ أضف إعلانك",
+hero:"اكتشف الغردقة واعثر على ما تحتاجه",intro:"فنادق ورحلات وتسوق وخدمات محلية في مكان واحد.",
+search:"ابحث",mainSearchPh:"عن ماذا تبحث؟",listingSearchPh:"ابحث في الإعلانات...",
+categories:"استكشف الأقسام",catintro:"سوق محلي ودليل للمدينة متاح للجميع.",
+hotels:"فنادق",flights:"رحلات طيران",trips:"رحلات",realestate:"عقارات",cars:"سيارات",shopping:"تسوق",
+food:"مطاعم",services:"خدمات",activities:"أنشطة",other:"أخرى",
+local:"اكتشف الأماكن",ads:"أضف إعلانك",contact:"تواصل مع البائع",free:"سهل الاستخدام",
 latest:"أحدث الإعلانات",latestintro:"اكتشف المتاح في الغردقة.",
-banner:"عندك حاجة للبيع؟",bannertext:"اعرضها للناس في الغردقة.",
-postfree:"أضف إعلانك مجاناً",howtitle:"كيف يعمل التطبيق",
-step1:"أنشئ إعلانك",step1text:"أضف العنوان والوصف وبيانات التواصل.",
-step2:"انشر إعلانك",step2text:"سيظهر إعلانك في السوق.",
-step3:"استقبل التواصل",step3text:"المهتمون سيتواصلون معك مباشرة.",
-footer:"دليلك إلى الغردقة",newad:"إضافة إعلان جديد",
-titlelabel:"عنوان الإعلان",categorylabel:"القسم",pricelabel:"السعر بالجنيه",
-descriptionlabel:"الوصف",locationlabel:"الموقع",
-phonelabel:"رقم الهاتف",imagelabel:"رابط الصورة (اختياري)",
-notice:"تأكد من صحة بيانات الإعلان.",
-cancel:"إلغاء",publish:"نشر الإعلان"
+allCategories:"كل الأقسام",newest:"الأحدث أولاً",lowHigh:"السعر: من الأقل للأعلى",highLow:"السعر: من الأعلى للأقل",
+banner:"عندك حاجة للبيع؟",bannertext:"اعرضها للناس في الغردقة.",postfree:"أضف إعلانك مجاناً",
+howtitle:"كيف يعمل التطبيق",step1:"أنشئ إعلانك",step1text:"أضف العنوان والوصف وبيانات التواصل.",
+step2:"انشر إعلانك",step2text:"سيظهر إعلانك في السوق.",step3:"استقبل التواصل",
+step3text:"المهتمون سيتواصلون معك مباشرة.",footer:"دليلك لكل ما تحتاجه في الغردقة.",
+newad:"إضافة إعلان جديد",titlelabel:"عنوان الإعلان *",categorylabel:"القسم *",chooseCategory:"اختر القسم",
+pricelabel:"السعر بالجنيه",descriptionlabel:"الوصف *",locationlabel:"الموقع *",
+phonelabel:"رقم واتساب *",imagelabel:"رابط الصورة (اختياري)",
+notice:"نسخة تجريبية: الإعلانات محفوظة على هذا المتصفح فقط. لا تضع بيانات شخصية حساسة.",
+cancel:"إلغاء",publish:"نشر الإعلان",empty:"لا توجد إعلانات مطابقة. كن أول من يضيف إعلاناً!",
+contactWhatsApp:"تواصل عبر واتساب",contactPrice:"السعر عند التواصل",invalidPhone:"من فضلك أدخل رقم واتساب صحيحاً.",
+invalidImage:"من فضلك أدخل رابط صورة صحيحاً يبدأ بـ https:// أو http://.",
+published:"تم حفظ إعلانك على هذا الجهاز.",storageError:"تعذر حفظ الإعلان. قد تكون مساحة التخزين ممتلئة.",
+searchEmpty:"لا توجد إعلانات تطابق بحثك."
 },
-hi:{explore:"खोजें",market:"बाज़ार",how:"कैसे काम करता है",post:"विज्ञापन जोड़ें",hotels:"होटल",flights:"उड़ानें",trips:"यात्राएँ",services:"सेवाएँ",shopping:"खरीदारी",food:"भोजन",publish:"विज्ञापन प्रकाशित करें",cancel:"रद्द करें"},
-zh:{explore:"探索",market:"市场",how:"使用方法",post:"发布广告",hotels:"酒店",flights:"航班",trips:"旅行",services:"服务",shopping:"购物",food:"美食",publish:"发布广告",cancel:"取消"},
-ru:{explore:"Обзор",market:"Рынок",how:"Как это работает",post:"Добавить объявление",hotels:"Отели",flights:"Авиабилеты",trips:"Поездки",services:"Услуги",shopping:"Покупки",food:"Еда",publish:"Опубликовать",cancel:"Отмена"},
-fr:{explore:"Explorer",market:"Marché",how:"Comment ça marche",post:"Publier une annonce",hotels:"Hôtels",flights:"Vols",trips:"Excursions",services:"Services",shopping:"Shopping",food:"Restaurants",publish:"Publier",cancel:"Annuler"},
-de:{explore:"Entdecken",market:"Marktplatz",how:"So funktioniert es",post:"Anzeige erstellen",hotels:"Hotels",flights:"Flüge",trips:"Ausflüge",services:"Dienstleistungen",shopping:"Einkaufen",food:"Essen",publish:"Anzeige veröffentlichen",cancel:"Abbrechen"},
-es:{explore:"Explorar",market:"Mercado",how:"Cómo funciona",post:"Publicar anuncio",hotels:"Hoteles",flights:"Vuelos",trips:"Excursiones",services:"Servicios",shopping:"Compras",food:"Comida",publish:"Publicar anuncio",cancel:"Cancelar"},
-it:{explore:"Esplora",market:"Mercato",how:"Come funziona",post:"Pubblica annuncio",hotels:"Hotel",flights:"Voli",trips:"Escursioni",services:"Servizi",shopping:"Shopping",food:"Cibo",publish:"Pubblica annuncio",cancel:"Annulla"},
-vi:{explore:"Khám phá",market:"Chợ",how:"Cách hoạt động",post:"Đăng quảng cáo",hotels:"Khách sạn",flights:"Chuyến bay",trips:"Chuyến đi",services:"Dịch vụ",shopping:"Mua sắm",food:"Ẩm thực",publish:"Đăng tin",cancel:"Hủy"}
+hi:{explore:"खोजें",market:"बाज़ार",how:"कैसे काम करता है",post:"विज्ञापन जोड़ें",hotels:"होटल",flights:"उड़ानें",trips:"यात्राएँ",realestate:"रियल एस्टेट",cars:"कारें",shopping:"खरीदारी",food:"रेस्तरां",services:"सेवाएँ",activities:"गतिविधियाँ",other:"अन्य",search:"खोजें",publish:"विज्ञापन प्रकाशित करें",cancel:"रद्द करें",latest:"नवीनतम लिस्टिंग",categories:"श्रेणी के अनुसार खोजें"},
+zh:{explore:"探索",market:"市场",how:"使用方法",post:"发布广告",hotels:"酒店",flights:"航班",trips:"旅行",realestate:"房地产",cars:"汽车",shopping:"购物",food:"餐厅",services:"服务",activities:"活动",other:"其他",search:"搜索",publish:"发布广告",cancel:"取消",latest:"最新信息",categories:"按类别浏览"},
+ru:{explore:"Обзор",market:"Рынок",how:"Как это работает",post:"Добавить объявление",hotels:"Отели",flights:"Авиабилеты",trips:"Поездки",realestate:"Недвижимость",cars:"Автомобили",shopping:"Покупки",food:"Рестораны",services:"Услуги",activities:"Развлечения",other:"Другое",search:"Поиск",publish:"Опубликовать",cancel:"Отмена",latest:"Последние объявления",categories:"Категории"},
+fr:{explore:"Explorer",market:"Marché",how:"Comment ça marche",post:"Publier une annonce",hotels:"Hôtels",flights:"Vols",trips:"Excursions",realestate:"Immobilier",cars:"Voitures",shopping:"Shopping",food:"Restaurants",services:"Services",activities:"Activités",other:"Autres",search:"Rechercher",publish:"Publier",cancel:"Annuler",latest:"Dernières annonces",categories:"Explorer par catégorie"},
+de:{explore:"Entdecken",market:"Marktplatz",how:"So funktioniert es",post:"Anzeige erstellen",hotels:"Hotels",flights:"Flüge",trips:"Ausflüge",realestate:"Immobilien",cars:"Autos",shopping:"Einkaufen",food:"Restaurants",services:"Dienstleistungen",activities:"Aktivitäten",other:"Sonstiges",search:"Suchen",publish:"Anzeige veröffentlichen",cancel:"Abbrechen",latest:"Neueste Anzeigen",categories:"Nach Kategorie"},
+es:{explore:"Explorar",market:"Mercado",how:"Cómo funciona",post:"Publicar anuncio",hotels:"Hoteles",flights:"Vuelos",trips:"Excursiones",realestate:"Inmuebles",cars:"Coches",shopping:"Compras",food:"Restaurantes",services:"Servicios",activities:"Actividades",other:"Otros",search:"Buscar",publish:"Publicar anuncio",cancel:"Cancelar",latest:"Últimos anuncios",categories:"Explorar por categoría"},
+it:{explore:"Esplora",market:"Mercato",how:"Come funziona",post:"Pubblica annuncio",hotels:"Hotel",flights:"Voli",trips:"Escursioni",realestate:"Immobili",cars:"Auto",shopping:"Shopping",food:"Ristoranti",services:"Servizi",activities:"Attività",other:"Altro",search:"Cerca",publish:"Pubblica annuncio",cancel:"Annulla",latest:"Ultimi annunci",categories:"Esplora per categoria"},
+vi:{explore:"Khám phá",market:"Chợ",how:"Cách hoạt động",post:"Đăng quảng cáo",hotels:"Khách sạn",flights:"Chuyến bay",trips:"Chuyến đi",realestate:"Bất động sản",cars:"Ô tô",shopping:"Mua sắm",food:"Nhà hàng",services:"Dịch vụ",activities:"Hoạt động",other:"Khác",search:"Tìm kiếm",publish:"Đăng tin",cancel:"Hủy",latest:"Tin mới nhất",categories:"Khám phá theo danh mục"}
 };
 
-const sampleListings = [];
 let listings = [];
+let currentLanguage = "en";
+let toastTimer = null;
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+function t(key){
+  return translations[currentLanguage]?.[key] || translations.en[key] || key;
 }
-
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+function safeImageURL(value){
+  try{
+    const url = new URL(String(value || ""));
+    return ["http:","https:"].includes(url.protocol) ? url.href : "";
+  }catch{return "";}
+}
+function normalizeListing(item){
+  if(!item || typeof item !== "object") return null;
+  const title = String(item.title || "").trim().slice(0,80);
+  const description = String(item.description || "").trim().slice(0,1000);
+  const category = categories.includes(item.category) ? item.category : "Other";
+  const phone = String(item.phone || "").replace(/\D/g,"").slice(0,20);
+  if(!title || !description || phone.length < 7) return null;
+  const priceNumber = item.price === "" || item.price == null ? "" : Number(item.price);
+  return {
+    id:String(item.id || `${Date.now()}-${Math.random().toString(36).slice(2,8)}`),
+    title,description,category,phone,
+    price:priceNumber === "" || !Number.isFinite(priceNumber) || priceNumber < 0 ? "" : priceNumber,
+    location:String(item.location || "Hurghada").trim().slice(0,100),
+    image:safeImageURL(item.image || ""),
+    created:Number.isFinite(Number(item.created)) ? Number(item.created) : Date.now()
+  };
+}
 function loadListings(){
-  try {
-    const saved = JSON.parse(localStorage.getItem("hurghada_listings") || "[]");
-    listings = Array.isArray(saved) ? saved : [];
-  } catch(e) {
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    listings = Array.isArray(saved) ? saved.map(normalizeListing).filter(Boolean) : [];
+  }catch(error){
     listings = [];
+    showToast(t("storageError"));
   }
   renderListings();
 }
-
+function saveListings(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(listings));
+    return true;
+  }catch(error){return false;}
+}
+function formatPrice(price){
+  if(price === "" || price == null) return t("contactPrice");
+  return new Intl.NumberFormat(currentLanguage === "ar" ? "ar-EG" : currentLanguage).format(Number(price)) + " EGP";
+}
 function renderListings(){
   const container = document.getElementById("listingCards");
   if(!container) return;
-
-  const search = (document.getElementById("filterSearch")?.value || "").toLowerCase();
+  const search = (document.getElementById("filterSearch")?.value || "").trim().toLocaleLowerCase();
   const category = document.getElementById("categoryFilter")?.value || "";
-  const sort = document.getElementById("sortFilter")?.value || "newest";
-
-  let results = listings.filter(item => {
-    const text = [item.title,item.description,item.location,item.category].join(" ").toLowerCase();
-    return text.includes(search) && (!category || item.category === category);
+  const sort = document.getElementById("sortFilter")?.value || "new";
+  let results = listings.filter(item=>{
+    const searchable = [item.title,item.description,item.location,item.category].join(" ").toLocaleLowerCase();
+    return searchable.includes(search) && (!category || item.category === category);
   });
-
-  if(sort === "low") results.sort((a,b) => Number(a.price || 0) - Number(b.price || 0));
-  else if(sort === "high") results.sort((a,b) => Number(b.price || 0) - Number(a.price || 0));
-  else results.sort((a,b) => b.created - a.created);
+  if(sort === "low") results.sort((a,b)=>(a.price === "" ? Infinity : Number(a.price))-(b.price === "" ? Infinity : Number(b.price)));
+  else if(sort === "high") results.sort((a,b)=>(b.price === "" ? -Infinity : Number(b.price))-(a.price === "" ? -Infinity : Number(a.price)));
+  else results.sort((a,b)=>b.created-a.created);
 
   if(!results.length){
-    container.innerHTML = '<div class="empty-state">No listings yet. Be the first to post an ad!</div>';
+    container.innerHTML = `<div class="empty-state">${escapeHTML(search || category ? t("searchEmpty") : t("empty"))}</div>`;
     return;
   }
-
-  container.innerHTML = results.map(item => {
-    const phone = String(item.phone || "").replace(/\D/g,"");
-    const image = item.image && /^https?:\/\//i.test(item.image)
-      ? escapeHTML(item.image)
-      : "";
-    return `
-      <article class="listing-card">
-        ${image ? `<img src="${image}" alt="" loading="lazy">` : ""}
-        <div class="listing-content">
-          <span class="listing-category">${escapeHTML(item.category)}</span>
-          <h3>${escapeHTML(item.title)}</h3>
-          <p>${escapeHTML(item.description)}</p>
-          <p>📍 ${escapeHTML(item.location)}</p>
-          <strong>${item.price ? "EGP " + escapeHTML(item.price) : "Contact for price"}</strong>
-          <a class="contact-link" href="https://wa.me/${phone}" target="_blank" rel="noopener">WhatsApp</a>
-        </div>
-      </article>`;
+  container.innerHTML = results.map(item=>{
+    const image = safeImageURL(item.image);
+    const phone = item.phone.replace(/\D/g,"");
+    const whatsappURL = `https://wa.me/${phone}`;
+    return `<article class="listing-card">
+      ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<div class="listing-placeholder" aria-hidden="true">📍</div>`}
+      <div class="listing-content">
+        <span class="listing-category">${escapeHTML(item.category)}</span>
+        <h3>${escapeHTML(item.title)}</h3>
+        <p class="listing-description">${escapeHTML(item.description)}</p>
+        <p>📍 ${escapeHTML(item.location)}</p>
+        <div class="listing-price">${escapeHTML(formatPrice(item.price))}</div>
+        <a class="contact-link" href="${escapeHTML(whatsappURL)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("contactWhatsApp"))}</a>
+      </div>
+    </article>`;
   }).join("");
 }
-
 function searchNow(){
-  const main = document.getElementById("mainSearch");
-  const filter = document.getElementById("filterSearch");
-  if(main && filter) filter.value = main.value;
+  document.getElementById("filterSearch").value = document.getElementById("mainSearch").value;
   renderListings();
-  document.getElementById("listings")?.scrollIntoView({behavior:"smooth"});
+  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
 }
-
-function filterCategory(category){
-  const filter = document.getElementById("categoryFilter");
-  if(filter) filter.value = category;
+function filterCategory(category,button){
+  document.getElementById("categoryFilter").value = category;
+  document.querySelectorAll(".cat").forEach(el=>el.classList.toggle("active",el===button));
   renderListings();
-  document.getElementById("listings")?.scrollIntoView({behavior:"smooth"});
+  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
 }
-
 function openForm(){
-  document.getElementById("adModal")?.classList.add("show");
+  document.getElementById("adModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+  setTimeout(()=>document.getElementById("adTitle")?.focus(),50);
 }
-
 function closeForm(){
-  document.getElementById("adModal")?.classList.remove("show");
+  document.getElementById("adModal").classList.remove("show");
+  document.body.style.overflow = "";
 }
-
 function showToast(message){
   const toast = document.getElementById("toast");
-  if(!toast) return;
   toast.textContent = message;
   toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 3000);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove("show"),3200);
 }
-
 function changeLanguage(lang){
-  const dictionary = translations[lang] || translations.en;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-t]").forEach(element => {
-    const key = element.getAttribute("data-t");
-    if(dictionary[key]) element.textContent = dictionary[key];
-    else if(translations.en[key]) element.textContent = translations.en[key];
+  currentLanguage = translations[lang] ? lang : "en";
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(element=>{
+    const key = element.dataset.t;
+    const translated = t(key);
+    if(translated !== key) element.textContent = translated;
   });
+  document.querySelectorAll("[data-ph]").forEach(element=>{
+    const key = element.dataset.ph;
+    element.placeholder = t(key);
+  });
+  renderListings();
 }
-
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById("year").textContent = new Date().getFullYear();
   loadListings();
 
-  document.getElementById("lang")?.addEventListener("change", e => {
-    changeLanguage(e.target.value);
+  document.getElementById("lang").addEventListener("change",event=>changeLanguage(event.target.value));
+  ["filterSearch","categoryFilter","sortFilter"].forEach(id=>{
+    document.getElementById(id).addEventListener("input",renderListings);
+    document.getElementById(id).addEventListener("change",renderListings);
+  });
+  document.getElementById("mainSearch").addEventListener("keydown",event=>{
+    if(event.key === "Enter") searchNow();
   });
 
-  ["filterSearch","categoryFilter","sortFilter"].forEach(id => {
-    document.getElementById(id)?.addEventListener("input", renderListings);
-    document.getElementById(id)?.addEventListener("change", renderListings);
-  });
-
-  const form = document.getElementById("adForm");
-  form?.addEventListener("submit", event => {
+  document.getElementById("adForm").addEventListener("submit",event=>{
     event.preventDefault();
+    const form = event.currentTarget;
+    if(!form.reportValidity()) return;
     const data = new FormData(form);
     const phone = String(data.get("phone") || "").replace(/\D/g,"");
-
-    if(phone.length < 7){
-      showToast("Please enter a valid phone number.");
+    const imageInput = String(data.get("photo") || "").trim();
+    const image = imageInput ? safeImageURL(imageInput) : "";
+    if(phone.length < 7 || phone.length > 20){
+      showToast(t("invalidPhone"));
       return;
     }
-
-    const item = {
+    if(imageInput && !image){
+      showToast(t("invalidImage"));
+      return;
+    }
+    const item = normalizeListing({
+      id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
       title:String(data.get("title") || "").trim(),
       category:String(data.get("category") || ""),
       price:String(data.get("price") || "").trim(),
       description:String(data.get("description") || "").trim(),
       location:String(data.get("location") || "").trim(),
-      phone:phone,
-      image:String(data.get("photo") || "").trim(),
-      created:Date.now()
-    };
-
-    if(!item.title || !item.description || !item.location){
-      showToast("Please complete the required fields.");
+      phone,image,created:Date.now()
+    });
+    if(!item){
+      showToast(t("invalidPhone"));
       return;
     }
-
     listings.unshift(item);
-    try {
-      localStorage.setItem("hurghada_listings", JSON.stringify(listings));
-    } catch(e) {
+    if(!saveListings()){
       listings.shift();
-      showToast("Storage is full. Please try a smaller image URL.");
+      showToast(t("storageError"));
       return;
     }
-
     form.reset();
+    document.getElementById("adLocation").value = "Hurghada";
     closeForm();
+    document.getElementById("filterSearch").value = "";
+    document.getElementById("categoryFilter").value = "";
+    document.getElementById("sortFilter").value = "new";
     renderListings();
-    showToast("Your ad has been published on this device!");
+    showToast(t("published"));
+    document.getElementById("listings").scrollIntoView({behavior:"smooth"});
   });
 
-  document.getElementById("adModal")?.addEventListener("click", event => {
+  document.getElementById("adModal").addEventListener("click",event=>{
     if(event.target.id === "adModal") closeForm();
   });
-
-  changeLanguage(document.getElementById("lang")?.value || "en");
+  document.addEventListener("keydown",event=>{
+    if(event.key === "Escape") closeForm();
+  });
+  changeLanguage(document.getElementById("lang").value);
 });
 </script>
 </body>
