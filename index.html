@@ -85,6 +85,19 @@ footer p{color:#c5d5d8}
 [dir=rtl] .listing-content{align-items:flex-start}
 @media(max-width:850px){.cats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}
 @media(max-width:600px){.cats{grid-template-columns:repeat(2,1fr)}.cards,.steps{grid-template-columns:1fr}.hero{padding:55px 0}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search button{width:100%}.banner{display:block}.banner .btn{margin-top:16px}.form{grid-template-columns:1fr}.field.full,.formend,.notice{grid-column:1}.nav{min-height:64px}.brand{font-size:18px}.nav-actions{gap:6px}.nav-actions select{max-width:112px;padding:9px 5px;font-size:12px}.nav-actions .btn{padding:9px 10px;font-size:12px}.tools{grid-template-columns:1fr}.section{padding:38px 0}.section h2{font-size:26px}}
+
+.pi-user{font-size:12px;color:var(--sea);font-weight:800;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 12px rgba(16,43,63,.035)}
+.product-art{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#e8f3f1,#d5e9e6);font-size:58px}
+.product-body{padding:16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.product-body h3{margin:5px 0;color:var(--navy)}
+.product-body p{margin:4px 0 12px;color:var(--muted);font-size:13px;min-height:40px}
+.product-price{font-size:19px;font-weight:900;color:var(--sea);margin:0 0 12px}
+.product-buy{width:100%;margin-top:auto}
+#piLoginBtn{white-space:nowrap}
+@media(max-width:850px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shop-grid{grid-template-columns:1fr}.pi-user{display:none}}
 </style>
 </head>
 <body>
@@ -93,7 +106,7 @@ footer p{color:#c5d5d8}
     <a class="brand" href="#home"><i class="brand-mark">M</i>HURGHADA</a>
     <nav>
       <a href="#explore" data-t="explore">Explore</a>
-      <a href="#listings" data-t="market">Marketplace</a>
+      <a href="#shop">Pi Shop</a>\n      <a href="#listings" data-t="market">Marketplace</a>
       <a href="#how" data-t="how">How it works</a>
     </nav>
     <div class="nav-actions">
@@ -104,7 +117,7 @@ footer p{color:#c5d5d8}
         <option value="de">🇩🇪 Deutsch</option><option value="es">🇪🇸 Español</option>
         <option value="it">🇮🇹 Italiano</option><option value="vi">🇻🇳 Tiếng Việt</option>
       </select>
-      <button class="btn" type="button" onclick="openForm()" data-t="post">＋ Post an ad</button>
+      <span class="pi-user" id="piUser" aria-live="polite"></span>\n      <button class="btn alt" id="piLoginBtn" type="button" onclick="loginWithPi()">Pi Login</button>\n      <button class="btn" type="button" onclick="openForm()" data-t="post">＋ Post an ad</button>
     </div>
   </div>
 </header>
@@ -146,6 +159,13 @@ footer p{color:#c5d5d8}
       <div>💬 <span data-t="contact">Contact sellers</span></div>
       <div>⭐ <span data-t="free">Easy to use</span></div>
     </div>
+  </section>
+
+
+  <section class="section" id="shop">
+    <h2>HURGHADA Pi Shop</h2>
+    <p class="muted">Test products for trying Pi Login and Testnet payments. These are demo listings, not confirmed bookings or deliveries.</p>
+    <div class="shop-grid" id="shopProducts"></div>
   </section>
 
   <section class="section" id="listings">
@@ -286,6 +306,159 @@ vi:{explore:"Khám phá",market:"Chợ",how:"Cách hoạt động",post:"Đăng 
 let listings = [];
 let currentLanguage = "en";
 let toastTimer = null;
+let piUser = null;
+let piSdkReady = false;
+
+// Fixed demo catalog. Payments run on Pi Testnet only in this version.
+const shopProducts = [
+  {id:"mug", name:"HURGHADA Souvenir Mug", nameAr:"مج تذكاري HURGHADA", description:"A demo souvenir product for testing checkout.", descriptionAr:"منتج تذكاري تجريبي لاختبار الشراء.", price:1, icon:"☕"},
+  {id:"magnet", name:"Hurghada Fridge Magnet", nameAr:"مغناطيس تذكاري", description:"A small Hurghada-themed demo item.", descriptionAr:"قطعة تذكارية تجريبية بطابع الغردقة.", price:1, icon:"🧲"},
+  {id:"beach-bag", name:"Beach Bag", nameAr:"حقيبة شاطئ", description:"A sample beach bag listing.", descriptionAr:"إعلان تجريبي لحقيبة شاطئ.", price:2, icon:"👜"},
+  {id:"cap", name:"Hurghada Beach Cap", nameAr:"كاب شاطئ", description:"A demo cap for checkout testing.", descriptionAr:"كاب تجريبي لاختبار الدفع.", price:3, icon:"🧢"},
+  {id:"snorkeling", name:"Snorkeling Experience Voucher", nameAr:"قسيمة تجربة سنوركلينج", description:"A demo voucher only; no real booking is created.", descriptionAr:"قسيمة تجريبية فقط ولا تنشئ حجزًا حقيقيًا.", price:5, icon:"🤿"}
+];
+
+function renderShop(){
+  const container = document.getElementById("shopProducts");
+  if(!container) return;
+  const isArabic = currentLanguage === "ar";
+  container.innerHTML = shopProducts.map(product => `
+    <article class="product-card">
+      <div class="product-art" aria-hidden="true">${product.icon}</div>
+      <div class="product-body">
+        <span class="listing-category">Pi Testnet</span>
+        <h3>${escapeHTML(isArabic ? product.nameAr : product.name)}</h3>
+        <p>${escapeHTML(isArabic ? product.descriptionAr : product.description)}</p>
+        <div class="product-price">${product.price} Pi</div>
+        <button class="btn product-buy" type="button" onclick="buyProduct('${product.id}')">${isArabic ? "اشترِ بـ Pi" : "Buy with Pi"}</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function initPiSdk(){
+  if(!window.Pi) return;
+  try{
+    window.Pi.init({version:"2.0", sandbox:true});
+    piSdkReady = true;
+  }catch(error){
+    console.error("Pi SDK initialization failed:", error);
+  }
+}
+
+async function loginWithPi(){
+  if(!window.Pi || !piSdkReady){
+    showToast(currentLanguage === "ar"
+      ? "افتح التطبيق داخل Pi Browser لتسجيل الدخول."
+      : "Open HURGHADA inside Pi Browser to use Pi Login.");
+    return;
+  }
+  const button = document.getElementById("piLoginBtn");
+  button.disabled = true;
+  try{
+    const auth = await window.Pi.authenticate(
+      ["username","payments"],
+      payment => {
+        console.warn("Incomplete Pi payment found:", payment);
+        showToast(currentLanguage === "ar"
+          ? "يوجد دفع سابق غير مكتمل. تواصل مع الدعم قبل إعادة المحاولة."
+          : "An incomplete previous payment was found. Contact support before retrying.");
+      }
+    );
+    piUser = auth && auth.user ? auth.user : null;
+    document.getElementById("piUser").textContent = piUser ? "@" + piUser.username : "";
+    button.textContent = piUser ? (currentLanguage === "ar" ? "تم تسجيل الدخول" : "Pi Connected") : "Pi Login";
+    showToast(piUser
+      ? (currentLanguage === "ar" ? "تم تسجيل الدخول بحساب Pi." : "Pi login successful.")
+      : (currentLanguage === "ar" ? "تعذر تأكيد تسجيل الدخول." : "Pi login could not be confirmed."));
+  }catch(error){
+    console.error("Pi authentication error:", error);
+    showToast(currentLanguage === "ar" ? "فشل تسجيل الدخول عبر Pi." : "Pi Login failed.");
+  }finally{
+    button.disabled = false;
+  }
+}
+
+async function postJson(url, payload){
+  const response = await fetch(url,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+  });
+  const data = await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error?.message || data.error || `Request failed (${response.status})`);
+  return data;
+}
+
+async function buyProduct(productId){
+  const product = shopProducts.find(item => item.id === productId);
+  if(!product) return;
+  if(!piUser){
+    showToast(currentLanguage === "ar" ? "سجّل الدخول باستخدام Pi أولاً." : "Please log in with Pi first.");
+    return;
+  }
+  if(!window.Pi || !piSdkReady){
+    showToast(currentLanguage === "ar" ? "افتح المتجر داخل Pi Browser." : "Open the shop inside Pi Browser.");
+    return;
+  }
+
+  const buttons = document.querySelectorAll(".product-buy");
+  buttons.forEach(button => button.disabled = true);
+  try{
+    await window.Pi.createPayment({
+      amount:product.price,
+      memo:`HURGHADA demo order: ${product.name}`,
+      metadata:{
+        productId:product.id,
+        productName:product.name,
+        username:piUser.username,
+        plan:"shop"
+      }
+    },{
+      onReadyForServerApproval: async paymentId => {
+        try{
+          await postJson("/api/pi/approve",{paymentId});
+        }catch(error){
+          console.error("Pi approval failed:",error);
+          showToast(currentLanguage === "ar" ? "تعذرت الموافقة على الدفع من الخادم." : "The server could not approve this payment.");
+        }
+      },
+      onReadyForServerCompletion: async (paymentId,txid) => {
+        try{
+          const result = await postJson("/api/pi/complete",{
+            paymentId,
+            txid,
+            username:piUser.username,
+            amount:product.price,
+            plan:"shop"
+          });
+          showToast(currentLanguage === "ar"
+            ? (result.completed ? "تم إتمام الدفع بنجاح على Testnet." : "لم يتم تأكيد الدفع.")
+            : (result.completed ? "Payment completed on Testnet." : "Payment was not confirmed."));
+          console.log("Pi payment completion:",result);
+        }catch(error){
+          console.error("Pi completion failed:",error);
+          showToast(currentLanguage === "ar"
+            ? "تعذر إتمام الدفع على الخادم. احتفظ برقم العملية وراجع الدعم."
+            : "Server completion failed. Keep your payment details and contact support.");
+        }
+      },
+      onCancel: paymentId => {
+        console.log("Pi payment cancelled:",paymentId);
+        showToast(currentLanguage === "ar" ? "تم إلغاء الدفع." : "Payment cancelled.");
+      },
+      onError: error => {
+        console.error("Pi payment error:",error);
+        showToast(currentLanguage === "ar" ? "حدث خطأ أثناء الدفع." : "A payment error occurred.");
+      }
+    });
+  }catch(error){
+    console.error("Pi createPayment error:",error);
+    showToast(currentLanguage === "ar" ? "لم نتمكن من بدء الدفع." : "Could not start the Pi payment.");
+  }finally{
+    buttons.forEach(button => button.disabled = false);
+  }
+}
 
 function t(key){
   return translations[currentLanguage]?.[key] || translations.en[key] || key;
@@ -414,10 +587,13 @@ function changeLanguage(lang){
     element.placeholder = t(key);
   });
   renderListings();
+  renderShop();
 }
 document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("year").textContent = new Date().getFullYear();
   loadListings();
+  renderShop();
+  initPiSdk();
 
   document.getElementById("lang").addEventListener("change",event=>changeLanguage(event.target.value));
   ["filterSearch","categoryFilter","sortFilter"].forEach(id=>{
