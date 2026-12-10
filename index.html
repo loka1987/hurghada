@@ -1,663 +1,530 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102b3f">
-<meta name="description" content="HURGHADA — discover hotels, trips, shopping, properties and local services in Hurghada.">
-<title>HURGHADA | Everything in One Place</title>
-<style>
-:root{--navy:#102b3f;--sea:#087e8b;--teal:#16a6a1;--sand:#f2c879;--bg:#f4f7f6;--ink:#18313d;--muted:#657a82;--line:#e1e9e8;--white:#fff;--shadow:0 10px 30px rgba(16,43,63,.08)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
-header{background:rgba(255,255,255,.97);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{font-size:21px;font-weight:900;color:var(--navy);text-decoration:none;white-space:nowrap}
-.brand-mark{font-style:normal;background:var(--sea);color:white;border-radius:12px;padding:6px 10px;margin-inline-end:8px}
-.nav nav{display:flex;align-items:center;gap:18px}
-.nav nav a{color:var(--ink);text-decoration:none;font-weight:650}
-.nav nav a:hover{color:var(--sea)}
-.nav-actions{display:flex;align-items:center;gap:9px}
-.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--sea);color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s,background .15s}
-.btn:hover{background:#066c77;transform:translateY(-1px)}
-.btn.alt{background:var(--navy)}
-.btn.light{background:#e8f3f1;color:var(--navy)}
-.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2c879;outline-offset:2px}
-select,input,textarea{border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink);width:100%;min-width:0}
-.hero{background:linear-gradient(100deg,rgba(11,38,59,.88),rgba(8,126,139,.72)),url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1800&q=80') center/cover;color:white;padding:76px 0}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#f8d995}
-.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.08;max-width:760px;margin:13px 0}
-.hero p{font-size:18px;max-width:650px;color:#e4eff0;margin:0 0 22px}
-.search{display:flex;gap:8px;max-width:680px;background:white;padding:8px;border-radius:15px;box-shadow:var(--shadow)}
-.search input{flex:1;border:0;min-width:0}
-.search input:focus{outline:0}
-.section{padding:48px 0}
-.section h2{font-size:30px;color:var(--navy);margin:0 0 8px;line-height:1.2}
-.muted{color:var(--muted);margin-top:5px}
-.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
-.cat{background:white;border:1px solid var(--line);border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer;font-weight:750;color:var(--ink);transition:.18s}
-.cat:hover,.cat.active{border-color:var(--teal);background:#eaf6f4;transform:translateY(-2px)}
-.cat b{display:block;font-size:26px;margin-bottom:7px}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#e8f3f1;padding:24px;border-radius:18px}
-.features div{font-weight:750;color:var(--navy)}
-.tools{display:grid;grid-template-columns:1fr 210px 190px;gap:9px;margin:20px 0}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.listing-card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 3px 12px rgba(16,43,63,.035);display:flex;flex-direction:column;min-width:0}
-.listing-card img{width:100%;height:190px;object-fit:cover;background:#e8f3f1}
-.listing-placeholder{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#e8f3f1,#d5e9e6);font-size:48px}
-.listing-content{padding:16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
-.listing-category{display:inline-block;background:#e8f3f1;color:#087e8b;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800}
-.listing-content h3{margin:10px 0 4px;color:var(--navy);font-size:18px;overflow-wrap:anywhere}
-.listing-content p{font-size:13px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
-.listing-description{min-height:42px;white-space:pre-wrap}
-.listing-price{font-size:17px;color:var(--sea);font-weight:850;margin-top:8px}
-.contact-link{margin-top:13px;width:100%;text-align:center;background:#087e8b;color:white;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:750}
-.contact-link:hover{background:#066c77}
-.empty-state{grid-column:1/-1;background:white;border:1px dashed #b9ceca;border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
-.banner{background:linear-gradient(110deg,var(--navy),var(--sea));color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.banner h2{color:white;margin:0 0 7px}
-.banner p{margin:0;color:#e4eff0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.step{background:white;padding:20px;border-radius:16px;border:1px solid var(--line)}
-.step h3{color:var(--navy);margin-top:0}
-footer{background:#0c2638;color:#dce8e9;padding:35px 0;margin-top:40px}
-footer strong{font-size:20px;letter-spacing:1px}
-footer p{color:#c5d5d8}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,26,41,.72);z-index:20;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.panel{background:white;border-radius:20px;padding:22px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.panel-head h2{margin:0;color:var(--navy)}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{display:flex;flex-direction:column;gap:5px}
-.field.full{grid-column:1/-1}
-.field label{font-weight:700;font-size:13px}
-.field textarea{min-height:95px;resize:vertical}
-.formend{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:5px}
-.notice{font-size:12px;color:var(--muted);grid-column:1/-1;margin:0}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:12px;display:none;z-index:30;max-width:calc(100% - 30px);text-align:center;box-shadow:var(--shadow)}
-.toast.show{display:block}
-[dir=rtl] body{text-align:right}
-[dir=rtl] .listing-content{align-items:flex-start}
-@media(max-width:850px){.cats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}
-@media(max-width:600px){.cats{grid-template-columns:repeat(2,1fr)}.cards,.steps{grid-template-columns:1fr}.hero{padding:55px 0}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search button{width:100%}.banner{display:block}.banner .btn{margin-top:16px}.form{grid-template-columns:1fr}.field.full,.formend,.notice{grid-column:1}.nav{min-height:64px}.brand{font-size:18px}.nav-actions{gap:6px}.nav-actions select{max-width:112px;padding:9px 5px;font-size:12px}.nav-actions .btn{padding:9px 10px;font-size:12px}.tools{grid-template-columns:1fr}.section{padding:38px 0}.section h2{font-size:26px}}
-
-.pi-user{font-size:12px;color:var(--sea);font-weight:800;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.product-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 12px rgba(16,43,63,.035)}
-.product-art{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#e8f3f1,#d5e9e6);font-size:58px}
-.product-body{padding:16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
-.product-body h3{margin:5px 0;color:var(--navy)}
-.product-body p{margin:4px 0 12px;color:var(--muted);font-size:13px;min-height:40px}
-.product-price{font-size:19px;font-weight:900;color:var(--sea);margin:0 0 12px}
-.product-buy{width:100%;margin-top:auto}
-#piLoginBtn{white-space:nowrap}
-@media(max-width:850px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.shop-grid{grid-template-columns:1fr}.pi-user{display:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HURGHADA</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    :root {
+      --teal: #087f83;
+      --teal-dark: #05666a;
+      --sand: #f4ead8;
+      --white: #ffffff;
+      --text: #203536;
+      --muted: #718080;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7faf9;
+      color: var(--text);
+    }
+    header {
+      background: var(--teal);
+      color: white;
+      padding: 22px 16px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      letter-spacing: 2px;
+    }
+    header p { margin: 0; }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      background: white;
+      flex-wrap: wrap;
+    }
+    button, select {
+      font: inherit;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 15px;
+      cursor: pointer;
+    }
+    button {
+      background: var(--teal);
+      color: white;
+    }
+    button:hover { background: var(--teal-dark); }
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+    select {
+      background: var(--sand);
+      color: var(--text);
+    }
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 18px;
+    }
+    .hero {
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .hero h2 { color: var(--teal-dark); }
+    .section-title {
+      color: var(--teal-dark);
+      margin: 28px 0 15px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 15px;
+    }
+    .product {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 3px 12px #0000000b;
+    }
+    .product .picture {
+      background: var(--sand);
+      border-radius: 12px;
+      padding: 22px;
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+    .price {
+      color: var(--teal);
+      font-weight: bold;
+      margin: 12px;
+    }
+    .cart {
+      background: white;
+      padding: 18px;
+      border-radius: 14px;
+      margin-top: 25px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eee;
+    }
+    #status {
+      padding: 12px;
+      border-radius: 9px;
+      background: #edf5f3;
+      margin-top: 15px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: var(--teal-dark);
+      color: white;
+      margin-top: 35px;
+    }
+    @media(max-width: 500px) {
+      .container { padding: 12px; }
+      .hero { padding: 22px 12px; }
+    }
+  </style>
 </head>
+
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#home"><i class="brand-mark">M</i>HURGHADA</a>
-    <nav>
-      <a href="#explore" data-t="explore">Explore</a>
-      <a href="#shop">Pi Shop</a>\n      <a href="#listings" data-t="market">Marketplace</a>
-      <a href="#how" data-t="how">How it works</a>
-    </nav>
-    <div class="nav-actions">
-      <select id="lang" aria-label="Language">
-        <option value="en">🇬🇧 English</option><option value="ar">🇪🇬 العربية</option>
-        <option value="hi">🇮🇳 हिन्दी</option><option value="zh">🇨🇳 中文</option>
-        <option value="ru">🇷🇺 Русский</option><option value="fr">🇫🇷 Français</option>
-        <option value="de">🇩🇪 Deutsch</option><option value="es">🇪🇸 Español</option>
-        <option value="it">🇮🇹 Italiano</option><option value="vi">🇻🇳 Tiếng Việt</option>
-      </select>
-      <span class="pi-user" id="piUser" aria-live="polite"></span>\n      <button class="btn alt" id="piLoginBtn" type="button" onclick="loginWithPi()">Pi Login</button>\n      <button class="btn" type="button" onclick="openForm()" data-t="post">＋ Post an ad</button>
-    </div>
-  </div>
-</header>
+  <header>
+    <h1>HURGHADA</h1>
+    <p id="subtitle">اكتشف الغردقة وتسوق وادفع باستخدام Pi</p>
+  </header>
 
-<section class="hero" id="home">
-  <div class="wrap">
-    <div class="eyebrow">DISCOVER • STAY • EXPERIENCE • TRADE</div>
-    <h1 data-t="hero">Discover Hurghada. Find what you need.</h1>
-    <p data-t="intro">Hotels, trips, shopping and local services — all in one place.</p>
-    <div class="search">
-      <input id="mainSearch" type="search" data-ph="mainSearchPh" placeholder="What are you looking for?" aria-label="Search Hurghada">
-      <button class="btn" type="button" onclick="searchNow()" data-t="search">Search</button>
-    </div>
-  </div>
-</section>
+  <nav>
+    <select id="language" onchange="changeLanguage()">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="de">Deutsch</option>
+    </select>
+    <button id="loginBtn" onclick="loginPi()">تسجيل الدخول بواسطة Pi</button>
+    <button onclick="showCart()" id="cartBtn">السلة</button>
+  </nav>
 
-<main class="wrap">
-  <section class="section" id="explore">
-    <h2 data-t="categories">Explore by category</h2>
-    <p class="muted" data-t="catintro">A local marketplace and city guide, open to everyone.</p>
-    <div class="cats">
-      <button class="cat" type="button" onclick="filterCategory('Hotels',this)"><b>🏨</b><span data-t="hotels">Hotels</span></button>
-      <button class="cat" type="button" onclick="filterCategory('Flights',this)"><b>✈️</b><span data-t="flights">Flights</span></button>
-      <button class="cat" type="button" onclick="filterCategory('Trips',this)"><b>🚤</b><span data-t="trips">Trips</span></button>
-      <button class="cat" type="button" onclick="filterCategory('Real Estate',this)"><b>🏠</b><span data-t="realestate">Real Estate</span></button>
-      <button class="cat" type="button" onclick="filterCategory('Cars',this)"><b>🚗</b><span data-t="cars">Cars</span></button>
-      <button class="cat" type="button" onclick="filterCategory('Shopping',this)"><b>🛍️</b><span data-t="shopping">Shopping</span></button>
-      <button class="cat" type="button" onclick="filterCategory('Restaurants',this)"><b>🍽️</b><span data-t="food">Restaurants</span></button>
-      <button class="cat" type="button" onclick="filterCategory('Services',this)"><b>🛠️</b><span data-t="services">Services</span></button>
-      <button class="cat" type="button" onclick="filterCategory('Activities',this)"><b>🤿</b><span data-t="activities">Activities</span></button>
-      <button class="cat" type="button" onclick="filterCategory('Other',this)"><b>📦</b><span data-t="other">Other items</span></button>
-    </div>
-  </section>
+  <main class="container">
+    <section class="hero">
+      <h2 id="welcome">مرحباً بك في الغردقة</h2>
+      <p id="intro">اكتشف المنتجات والتجارب المميزة في مدينة البحر الأحمر.</p>
+    </section>
 
-  <section class="section">
-    <div class="features">
-      <div>🌍 <span data-t="local">Local discovery</span></div>
-      <div>📢 <span data-t="ads">Post your ads</span></div>
-      <div>💬 <span data-t="contact">Contact sellers</span></div>
-      <div>⭐ <span data-t="free">Easy to use</span></div>
-    </div>
-  </section>
+    <h2 class="section-title" id="shopTitle">متجر الغردقة</h2>
+    <section class="products" id="products"></section>
 
+    <section class="cart" id="cartSection">
+      <h2 id="cartTitle">سلة المشتريات</h2>
+      <div id="cartItems">السلة فارغة</div>
+      <h3><span id="totalLabel">الإجمالي:</span> <span id="total">0</span> π</h3>
+      <button id="payBtn" onclick="payWithPi()">الدفع باستخدام Pi</button>
+      <div id="status">سجّل الدخول باستخدام Pi للبدء.</div>
+    </section>
+  </main>
 
-  <section class="section" id="shop">
-    <h2>HURGHADA Pi Shop</h2>
-    <p class="muted">Test products for trying Pi Login and Testnet payments. These are demo listings, not confirmed bookings or deliveries.</p>
-    <div class="shop-grid" id="shopProducts"></div>
-  </section>
-
-  <section class="section" id="listings">
-    <h2 data-t="latest">Latest listings</h2>
-    <p class="muted" data-t="latestintro">Discover what's available in Hurghada.</p>
-    <div class="tools">
-      <input id="filterSearch" type="search" data-ph="listingSearchPh" placeholder="Search listings..." aria-label="Search listings">
-      <select id="categoryFilter" aria-label="Filter by category">
-        <option value="" data-t="allCategories">All categories</option>
-        <option>Hotels</option><option>Flights</option><option>Trips</option><option>Real Estate</option>
-        <option>Cars</option><option>Shopping</option><option>Restaurants</option><option>Services</option>
-        <option>Activities</option><option>Other</option>
-      </select>
-      <select id="sortFilter" aria-label="Sort listings">
-        <option value="new" data-t="newest">Newest first</option>
-        <option value="low" data-t="lowHigh">Price: low to high</option>
-        <option value="high" data-t="highLow">Price: high to low</option>
-      </select>
-    </div>
-    <div class="cards" id="listingCards" aria-live="polite"></div>
-  </section>
-
-  <section class="section" id="how">
-    <div class="banner">
-      <div><h2 data-t="banner">Have something to sell?</h2><p data-t="bannertext">Reach people in Hurghada.</p></div>
-      <button class="btn light" type="button" onclick="openForm()" data-t="postfree">Post your ad for free</button>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 data-t="howtitle">How it works</h2>
-    <div class="steps">
-      <div class="step"><h3>① <span data-t="step1">Create your ad</span></h3><p data-t="step1text">Add a title, description and contact details.</p></div>
-      <div class="step"><h3>② <span data-t="step2">Publish</span></h3><p data-t="step2text">Your listing appears in the marketplace.</p></div>
-      <div class="step"><h3>③ <span data-t="step3">Get contacted</span></h3><p data-t="step3text">Interested people contact you directly.</p></div>
-    </div>
-  </section>
-</main>
-
-<footer><div class="wrap"><strong>HURGHADA</strong><p data-t="footer">Your guide to everything in Hurghada.</p><small>© <span id="year"></span> HURGHADA</small></div></footer>
-
-<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="panel">
-    <div class="panel-head">
-      <h2 id="modalTitle" data-t="newad">Post a new ad</h2>
-      <button class="btn alt" type="button" onclick="closeForm()" aria-label="Close">✕</button>
-    </div>
-    <form class="form" id="adForm">
-      <div class="field full"><label for="adTitle" data-t="titlelabel">Ad title *</label><input id="adTitle" name="title" required maxlength="80" placeholder="What are you offering?"></div>
-      <div class="field"><label for="adCategory" data-t="categorylabel">Category *</label>
-        <select id="adCategory" name="category" required>
-          <option value="" data-t="chooseCategory">Choose category</option>
-          <option>Hotels</option><option>Flights</option><option>Trips</option><option>Real Estate</option>
-          <option>Cars</option><option>Shopping</option><option>Restaurants</option><option>Services</option>
-          <option>Activities</option><option>Other</option>
-        </select>
-      </div>
-      <div class="field"><label for="adPrice" data-t="pricelabel">Price (EGP)</label><input id="adPrice" name="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Price"></div>
-      <div class="field full"><label for="adDescription" data-t="descriptionlabel">Description *</label><textarea id="adDescription" name="description" required maxlength="1000" placeholder="Describe your offer..."></textarea></div>
-      <div class="field"><label for="adLocation" data-t="locationlabel">Location *</label><input id="adLocation" name="location" required maxlength="100" value="Hurghada" placeholder="Hurghada"></div>
-      <div class="field"><label for="adPhone" data-t="phonelabel">WhatsApp number *</label><input id="adPhone" name="phone" required type="tel" inputmode="tel" maxlength="20" placeholder="201xxxxxxxxx"></div>
-      <div class="field full"><label for="adPhoto" data-t="imagelabel">Photo URL (optional)</label><input id="adPhoto" name="photo" type="url" maxlength="500" placeholder="https://example.com/photo.jpg"></div>
-      <p class="notice" data-t="notice">Demo version: ads are saved only in this browser. Never include sensitive personal information.</p>
-      <div class="formend">
-        <button type="button" class="btn alt" onclick="closeForm()" data-t="cancel">Cancel</button>
-        <button type="submit" class="btn" data-t="publish">Publish ad</button>
-      </div>
-    </form>
-  </div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer>
+    HURGHADA © 2026
+  </footer>
 
 <script>
-"use strict";
+  // Pi Testnet configuration
+  const API_APPROVE = "/api/pi/approve";
+  const API_COMPLETE = "/api/pi/complete";
 
-const STORAGE_KEY = "hurghada_listings_v1";
-const categories = ["Hotels","Flights","Trips","Real Estate","Cars","Shopping","Restaurants","Services","Activities","Other"];
+  let piUser = null;
+  let piAccessToken = null;
+  let cart = [];
+  let currentLanguage = "ar";
+  let paymentInProgress = false;
 
-const translations = {
-en:{
-explore:"Explore",market:"Marketplace",how:"How it works",post:"＋ Post an ad",
-hero:"Discover Hurghada. Find what you need.",intro:"Hotels, trips, shopping and local services — all in one place.",
-search:"Search",mainSearchPh:"What are you looking for?",listingSearchPh:"Search listings...",
-categories:"Explore by category",catintro:"A local marketplace and city guide, open to everyone.",
-hotels:"Hotels",flights:"Flights",trips:"Trips",realestate:"Real Estate",cars:"Cars",shopping:"Shopping",
-food:"Restaurants",services:"Services",activities:"Activities",other:"Other items",
-local:"Local discovery",ads:"Post your ads",contact:"Contact sellers",free:"Easy to use",
-latest:"Latest listings",latestintro:"Discover what's available in Hurghada.",
-allCategories:"All categories",newest:"Newest first",lowHigh:"Price: low to high",highLow:"Price: high to low",
-banner:"Have something to sell?",bannertext:"Reach people in Hurghada.",postfree:"Post your ad for free",
-howtitle:"How it works",step1:"Create your ad",step1text:"Add a title, description and contact details.",
-step2:"Publish",step2text:"Your listing appears in the marketplace.",step3:"Get contacted",
-step3text:"Interested people contact you directly.",footer:"Your guide to everything in Hurghada.",
-newad:"Post a new ad",titlelabel:"Ad title *",categorylabel:"Category *",chooseCategory:"Choose category",
-pricelabel:"Price (EGP)",descriptionlabel:"Description *",locationlabel:"Location *",
-phonelabel:"WhatsApp number *",imagelabel:"Photo URL (optional)",
-notice:"Demo version: ads are saved only in this browser. Never include sensitive personal information.",
-cancel:"Cancel",publish:"Publish ad",empty:"No listings found. Be the first to post an ad!",
-contactWhatsApp:"Contact on WhatsApp",contactPrice:"Contact for price",invalidPhone:"Please enter a valid WhatsApp number.",
-invalidImage:"Please enter a valid image URL beginning with https:// or http://.",
-published:"Your ad was saved on this device.",storageError:"Could not save the ad. Your browser storage may be full.",
-searchEmpty:"No listings match your search."
-},
-ar:{
-explore:"استكشف",market:"السوق",how:"كيف يعمل",post:"＋ أضف إعلانك",
-hero:"اكتشف الغردقة واعثر على ما تحتاجه",intro:"فنادق ورحلات وتسوق وخدمات محلية في مكان واحد.",
-search:"ابحث",mainSearchPh:"عن ماذا تبحث؟",listingSearchPh:"ابحث في الإعلانات...",
-categories:"استكشف الأقسام",catintro:"سوق محلي ودليل للمدينة متاح للجميع.",
-hotels:"فنادق",flights:"رحلات طيران",trips:"رحلات",realestate:"عقارات",cars:"سيارات",shopping:"تسوق",
-food:"مطاعم",services:"خدمات",activities:"أنشطة",other:"أخرى",
-local:"اكتشف الأماكن",ads:"أضف إعلانك",contact:"تواصل مع البائع",free:"سهل الاستخدام",
-latest:"أحدث الإعلانات",latestintro:"اكتشف المتاح في الغردقة.",
-allCategories:"كل الأقسام",newest:"الأحدث أولاً",lowHigh:"السعر: من الأقل للأعلى",highLow:"السعر: من الأعلى للأقل",
-banner:"عندك حاجة للبيع؟",bannertext:"اعرضها للناس في الغردقة.",postfree:"أضف إعلانك مجاناً",
-howtitle:"كيف يعمل التطبيق",step1:"أنشئ إعلانك",step1text:"أضف العنوان والوصف وبيانات التواصل.",
-step2:"انشر إعلانك",step2text:"سيظهر إعلانك في السوق.",step3:"استقبل التواصل",
-step3text:"المهتمون سيتواصلون معك مباشرة.",footer:"دليلك لكل ما تحتاجه في الغردقة.",
-newad:"إضافة إعلان جديد",titlelabel:"عنوان الإعلان *",categorylabel:"القسم *",chooseCategory:"اختر القسم",
-pricelabel:"السعر بالجنيه",descriptionlabel:"الوصف *",locationlabel:"الموقع *",
-phonelabel:"رقم واتساب *",imagelabel:"رابط الصورة (اختياري)",
-notice:"نسخة تجريبية: الإعلانات محفوظة على هذا المتصفح فقط. لا تضع بيانات شخصية حساسة.",
-cancel:"إلغاء",publish:"نشر الإعلان",empty:"لا توجد إعلانات مطابقة. كن أول من يضيف إعلاناً!",
-contactWhatsApp:"تواصل عبر واتساب",contactPrice:"السعر عند التواصل",invalidPhone:"من فضلك أدخل رقم واتساب صحيحاً.",
-invalidImage:"من فضلك أدخل رابط صورة صحيحاً يبدأ بـ https:// أو http://.",
-published:"تم حفظ إعلانك على هذا الجهاز.",storageError:"تعذر حفظ الإعلان. قد تكون مساحة التخزين ممتلئة.",
-searchEmpty:"لا توجد إعلانات تطابق بحثك."
-},
-hi:{explore:"खोजें",market:"बाज़ार",how:"कैसे काम करता है",post:"विज्ञापन जोड़ें",hotels:"होटल",flights:"उड़ानें",trips:"यात्राएँ",realestate:"रियल एस्टेट",cars:"कारें",shopping:"खरीदारी",food:"रेस्तरां",services:"सेवाएँ",activities:"गतिविधियाँ",other:"अन्य",search:"खोजें",publish:"विज्ञापन प्रकाशित करें",cancel:"रद्द करें",latest:"नवीनतम लिस्टिंग",categories:"श्रेणी के अनुसार खोजें"},
-zh:{explore:"探索",market:"市场",how:"使用方法",post:"发布广告",hotels:"酒店",flights:"航班",trips:"旅行",realestate:"房地产",cars:"汽车",shopping:"购物",food:"餐厅",services:"服务",activities:"活动",other:"其他",search:"搜索",publish:"发布广告",cancel:"取消",latest:"最新信息",categories:"按类别浏览"},
-ru:{explore:"Обзор",market:"Рынок",how:"Как это работает",post:"Добавить объявление",hotels:"Отели",flights:"Авиабилеты",trips:"Поездки",realestate:"Недвижимость",cars:"Автомобили",shopping:"Покупки",food:"Рестораны",services:"Услуги",activities:"Развлечения",other:"Другое",search:"Поиск",publish:"Опубликовать",cancel:"Отмена",latest:"Последние объявления",categories:"Категории"},
-fr:{explore:"Explorer",market:"Marché",how:"Comment ça marche",post:"Publier une annonce",hotels:"Hôtels",flights:"Vols",trips:"Excursions",realestate:"Immobilier",cars:"Voitures",shopping:"Shopping",food:"Restaurants",services:"Services",activities:"Activités",other:"Autres",search:"Rechercher",publish:"Publier",cancel:"Annuler",latest:"Dernières annonces",categories:"Explorer par catégorie"},
-de:{explore:"Entdecken",market:"Marktplatz",how:"So funktioniert es",post:"Anzeige erstellen",hotels:"Hotels",flights:"Flüge",trips:"Ausflüge",realestate:"Immobilien",cars:"Autos",shopping:"Einkaufen",food:"Restaurants",services:"Dienstleistungen",activities:"Aktivitäten",other:"Sonstiges",search:"Suchen",publish:"Anzeige veröffentlichen",cancel:"Abbrechen",latest:"Neueste Anzeigen",categories:"Nach Kategorie"},
-es:{explore:"Explorar",market:"Mercado",how:"Cómo funciona",post:"Publicar anuncio",hotels:"Hoteles",flights:"Vuelos",trips:"Excursiones",realestate:"Inmuebles",cars:"Coches",shopping:"Compras",food:"Restaurantes",services:"Servicios",activities:"Actividades",other:"Otros",search:"Buscar",publish:"Publicar anuncio",cancel:"Cancelar",latest:"Últimos anuncios",categories:"Explorar por categoría"},
-it:{explore:"Esplora",market:"Mercato",how:"Come funziona",post:"Pubblica annuncio",hotels:"Hotel",flights:"Voli",trips:"Escursioni",realestate:"Immobili",cars:"Auto",shopping:"Shopping",food:"Ristoranti",services:"Servizi",activities:"Attività",other:"Altro",search:"Cerca",publish:"Pubblica annuncio",cancel:"Annulla",latest:"Ultimi annunci",categories:"Esplora per categoria"},
-vi:{explore:"Khám phá",market:"Chợ",how:"Cách hoạt động",post:"Đăng quảng cáo",hotels:"Khách sạn",flights:"Chuyến bay",trips:"Chuyến đi",realestate:"Bất động sản",cars:"Ô tô",shopping:"Mua sắm",food:"Nhà hàng",services:"Dịch vụ",activities:"Hoạt động",other:"Khác",search:"Tìm kiếm",publish:"Đăng tin",cancel:"Hủy",latest:"Tin mới nhất",categories:"Khám phá theo danh mục"}
-};
+  const products = [
+    { id: 1, name: "كوب الغردقة", en: "Hurghada Mug", de: "Hurghada Tasse", price: 1, icon: "☕" },
+    { id: 2, name: "حقيبة الشاطئ", en: "Beach Bag", de: "Strandtasche", price: 2, icon: "👜" },
+    { id: 3, name: "قبعة الشاطئ", en: "Beach Cap", de: "Strandkappe", price: 3, icon: "🧢" },
+    { id: 4, name: "مغناطيس تذكاري", en: "Souvenir Magnet", de: "Souvenir-Magnet", price: 1, icon: "🧲" },
+    { id: 5, name: "تجربة البحر", en: "Sea Experience", de: "Meereserlebnis", price: 5, icon: "🌊" }
+  ];
 
-let listings = [];
-let currentLanguage = "en";
-let toastTimer = null;
-let piUser = null;
-let piSdkReady = false;
-
-// Fixed demo catalog. Payments run on Pi Testnet only in this version.
-const shopProducts = [
-  {id:"mug", name:"HURGHADA Souvenir Mug", nameAr:"مج تذكاري HURGHADA", description:"A demo souvenir product for testing checkout.", descriptionAr:"منتج تذكاري تجريبي لاختبار الشراء.", price:1, icon:"☕"},
-  {id:"magnet", name:"Hurghada Fridge Magnet", nameAr:"مغناطيس تذكاري", description:"A small Hurghada-themed demo item.", descriptionAr:"قطعة تذكارية تجريبية بطابع الغردقة.", price:1, icon:"🧲"},
-  {id:"beach-bag", name:"Beach Bag", nameAr:"حقيبة شاطئ", description:"A sample beach bag listing.", descriptionAr:"إعلان تجريبي لحقيبة شاطئ.", price:2, icon:"👜"},
-  {id:"cap", name:"Hurghada Beach Cap", nameAr:"كاب شاطئ", description:"A demo cap for checkout testing.", descriptionAr:"كاب تجريبي لاختبار الدفع.", price:3, icon:"🧢"},
-  {id:"snorkeling", name:"Snorkeling Experience Voucher", nameAr:"قسيمة تجربة سنوركلينج", description:"A demo voucher only; no real booking is created.", descriptionAr:"قسيمة تجريبية فقط ولا تنشئ حجزًا حقيقيًا.", price:5, icon:"🤿"}
-];
-
-function renderShop(){
-  const container = document.getElementById("shopProducts");
-  if(!container) return;
-  const isArabic = currentLanguage === "ar";
-  container.innerHTML = shopProducts.map(product => `
-    <article class="product-card">
-      <div class="product-art" aria-hidden="true">${product.icon}</div>
-      <div class="product-body">
-        <span class="listing-category">Pi Testnet</span>
-        <h3>${escapeHTML(isArabic ? product.nameAr : product.name)}</h3>
-        <p>${escapeHTML(isArabic ? product.descriptionAr : product.description)}</p>
-        <div class="product-price">${product.price} Pi</div>
-        <button class="btn product-buy" type="button" onclick="buyProduct('${product.id}')">${isArabic ? "اشترِ بـ Pi" : "Buy with Pi"}</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function initPiSdk(){
-  if(!window.Pi) return;
-  try{
-    window.Pi.init({version:"2.0", sandbox:true});
-    piSdkReady = true;
-  }catch(error){
-    console.error("Pi SDK initialization failed:", error);
-  }
-}
-
-async function loginWithPi(){
-  if(!window.Pi || !piSdkReady){
-    showToast(currentLanguage === "ar"
-      ? "افتح التطبيق داخل Pi Browser لتسجيل الدخول."
-      : "Open HURGHADA inside Pi Browser to use Pi Login.");
-    return;
-  }
-  const button = document.getElementById("piLoginBtn");
-  button.disabled = true;
-  try{
-    const auth = await window.Pi.authenticate(
-      ["username","payments"],
-      payment => {
-        console.warn("Incomplete Pi payment found:", payment);
-        showToast(currentLanguage === "ar"
-          ? "يوجد دفع سابق غير مكتمل. تواصل مع الدعم قبل إعادة المحاولة."
-          : "An incomplete previous payment was found. Contact support before retrying.");
-      }
-    );
-    piUser = auth && auth.user ? auth.user : null;
-    document.getElementById("piUser").textContent = piUser ? "@" + piUser.username : "";
-    button.textContent = piUser ? (currentLanguage === "ar" ? "تم تسجيل الدخول" : "Pi Connected") : "Pi Login";
-    showToast(piUser
-      ? (currentLanguage === "ar" ? "تم تسجيل الدخول بحساب Pi." : "Pi login successful.")
-      : (currentLanguage === "ar" ? "تعذر تأكيد تسجيل الدخول." : "Pi login could not be confirmed."));
-  }catch(error){
-    console.error("Pi authentication error:", error);
-    showToast(currentLanguage === "ar" ? "فشل تسجيل الدخول عبر Pi." : "Pi Login failed.");
-  }finally{
-    button.disabled = false;
-  }
-}
-
-async function postJson(url, payload){
-  const response = await fetch(url,{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(payload)
-  });
-  const data = await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(data.error?.message || data.error || `Request failed (${response.status})`);
-  return data;
-}
-
-async function buyProduct(productId){
-  const product = shopProducts.find(item => item.id === productId);
-  if(!product) return;
-  if(!piUser){
-    showToast(currentLanguage === "ar" ? "سجّل الدخول باستخدام Pi أولاً." : "Please log in with Pi first.");
-    return;
-  }
-  if(!window.Pi || !piSdkReady){
-    showToast(currentLanguage === "ar" ? "افتح المتجر داخل Pi Browser." : "Open the shop inside Pi Browser.");
-    return;
-  }
-
-  const buttons = document.querySelectorAll(".product-buy");
-  buttons.forEach(button => button.disabled = true);
-  try{
-    await window.Pi.createPayment({
-      amount:product.price,
-      memo:`HURGHADA demo order: ${product.name}`,
-      metadata:{
-        productId:product.id,
-        productName:product.name,
-        username:piUser.username,
-        plan:"shop"
-      }
-    },{
-      onReadyForServerApproval: async paymentId => {
-        try{
-          await postJson("/api/pi/approve",{paymentId});
-        }catch(error){
-          console.error("Pi approval failed:",error);
-          showToast(currentLanguage === "ar" ? "تعذرت الموافقة على الدفع من الخادم." : "The server could not approve this payment.");
-        }
-      },
-      onReadyForServerCompletion: async (paymentId,txid) => {
-        try{
-          const result = await postJson("/api/pi/complete",{
-            paymentId,
-            txid,
-            username:piUser.username,
-            amount:product.price,
-            plan:"shop"
-          });
-          showToast(currentLanguage === "ar"
-            ? (result.completed ? "تم إتمام الدفع بنجاح على Testnet." : "لم يتم تأكيد الدفع.")
-            : (result.completed ? "Payment completed on Testnet." : "Payment was not confirmed."));
-          console.log("Pi payment completion:",result);
-        }catch(error){
-          console.error("Pi completion failed:",error);
-          showToast(currentLanguage === "ar"
-            ? "تعذر إتمام الدفع على الخادم. احتفظ برقم العملية وراجع الدعم."
-            : "Server completion failed. Keep your payment details and contact support.");
-        }
-      },
-      onCancel: paymentId => {
-        console.log("Pi payment cancelled:",paymentId);
-        showToast(currentLanguage === "ar" ? "تم إلغاء الدفع." : "Payment cancelled.");
-      },
-      onError: error => {
-        console.error("Pi payment error:",error);
-        showToast(currentLanguage === "ar" ? "حدث خطأ أثناء الدفع." : "A payment error occurred.");
-      }
-    });
-  }catch(error){
-    console.error("Pi createPayment error:",error);
-    showToast(currentLanguage === "ar" ? "لم نتمكن من بدء الدفع." : "Could not start the Pi payment.");
-  }finally{
-    buttons.forEach(button => button.disabled = false);
-  }
-}
-
-function t(key){
-  return translations[currentLanguage]?.[key] || translations.en[key] || key;
-}
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[char]));
-}
-function safeImageURL(value){
-  try{
-    const url = new URL(String(value || ""));
-    return ["http:","https:"].includes(url.protocol) ? url.href : "";
-  }catch{return "";}
-}
-function normalizeListing(item){
-  if(!item || typeof item !== "object") return null;
-  const title = String(item.title || "").trim().slice(0,80);
-  const description = String(item.description || "").trim().slice(0,1000);
-  const category = categories.includes(item.category) ? item.category : "Other";
-  const phone = String(item.phone || "").replace(/\D/g,"").slice(0,20);
-  if(!title || !description || phone.length < 7) return null;
-  const priceNumber = item.price === "" || item.price == null ? "" : Number(item.price);
-  return {
-    id:String(item.id || `${Date.now()}-${Math.random().toString(36).slice(2,8)}`),
-    title,description,category,phone,
-    price:priceNumber === "" || !Number.isFinite(priceNumber) || priceNumber < 0 ? "" : priceNumber,
-    location:String(item.location || "Hurghada").trim().slice(0,100),
-    image:safeImageURL(item.image || ""),
-    created:Number.isFinite(Number(item.created)) ? Number(item.created) : Date.now()
+  const translations = {
+    ar: {
+      subtitle: "اكتشف الغردقة وتسوق وادفع باستخدام Pi",
+      login: "تسجيل الدخول بواسطة Pi",
+      logout: "تم تسجيل الدخول",
+      cart: "السلة",
+      welcome: "مرحباً بك في الغردقة",
+      intro: "اكتشف المنتجات والتجارب المميزة في مدينة البحر الأحمر.",
+      shop: "متجر الغردقة",
+      add: "أضف للسلة",
+      cartTitle: "سلة المشتريات",
+      empty: "السلة فارغة",
+      total: "الإجمالي:",
+      pay: "الدفع باستخدام Pi",
+      loginFirst: "سجّل الدخول باستخدام Pi أولاً.",
+      loginSuccess: "تم تسجيل الدخول بنجاح.",
+      loginError: "تعذر تسجيل الدخول: ",
+      added: "تمت إضافة المنتج إلى السلة.",
+      paymentStart: "جاري تجهيز عملية الدفع...",
+      paymentSuccess: "تم تأكيد الدفع بنجاح!",
+      paymentCancel: "تم إلغاء الدفع.",
+      paymentError: "حدث خطأ في الدفع: ",
+      backendError: "تعذر تأكيد العملية من الخادم: ",
+      noItems: "السلة فارغة."
+    },
+    en: {
+      subtitle: "Discover Hurghada, shop and pay with Pi",
+      login: "Sign in with Pi",
+      logout: "Signed in",
+      cart: "Cart",
+      welcome: "Welcome to Hurghada",
+      intro: "Discover special products and experiences in the Red Sea city.",
+      shop: "Hurghada Shop",
+      add: "Add to cart",
+      cartTitle: "Shopping Cart",
+      empty: "Your cart is empty",
+      total: "Total:",
+      pay: "Pay with Pi",
+      loginFirst: "Please sign in with Pi first.",
+      loginSuccess: "Successfully signed in.",
+      loginError: "Login failed: ",
+      added: "Product added to cart.",
+      paymentStart: "Preparing payment...",
+      paymentSuccess: "Payment completed successfully!",
+      paymentCancel: "Payment cancelled.",
+      paymentError: "Payment error: ",
+      backendError: "Server confirmation failed: ",
+      noItems: "Your cart is empty."
+    },
+    de: {
+      subtitle: "Entdecke Hurghada, kaufe ein und bezahle mit Pi",
+      login: "Mit Pi anmelden",
+      logout: "Angemeldet",
+      cart: "Warenkorb",
+      welcome: "Willkommen in Hurghada",
+      intro: "Entdecke besondere Produkte und Erlebnisse am Roten Meer.",
+      shop: "Hurghada Shop",
+      add: "In den Warenkorb",
+      cartTitle: "Warenkorb",
+      empty: "Der Warenkorb ist leer",
+      total: "Gesamt:",
+      pay: "Mit Pi bezahlen",
+      loginFirst: "Bitte melde dich zuerst mit Pi an.",
+      loginSuccess: "Erfolgreich angemeldet.",
+      loginError: "Anmeldung fehlgeschlagen: ",
+      added: "Produkt wurde hinzugefügt.",
+      paymentStart: "Zahlung wird vorbereitet...",
+      paymentSuccess: "Zahlung erfolgreich abgeschlossen!",
+      paymentCancel: "Zahlung abgebrochen.",
+      paymentError: "Zahlungsfehler: ",
+      backendError: "Serverbestätigung fehlgeschlagen: ",
+      noItems: "Der Warenkorb ist leer."
+    }
   };
-}
-function loadListings(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    listings = Array.isArray(saved) ? saved.map(normalizeListing).filter(Boolean) : [];
-  }catch(error){
-    listings = [];
-    showToast(t("storageError"));
+
+  function t(key) {
+    return translations[currentLanguage][key];
   }
-  renderListings();
-}
-function saveListings(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(listings));
-    return true;
-  }catch(error){return false;}
-}
-function formatPrice(price){
-  if(price === "" || price == null) return t("contactPrice");
-  return new Intl.NumberFormat(currentLanguage === "ar" ? "ar-EG" : currentLanguage).format(Number(price)) + " EGP";
-}
-function renderListings(){
-  const container = document.getElementById("listingCards");
-  if(!container) return;
-  const search = (document.getElementById("filterSearch")?.value || "").trim().toLocaleLowerCase();
-  const category = document.getElementById("categoryFilter")?.value || "";
-  const sort = document.getElementById("sortFilter")?.value || "new";
-  let results = listings.filter(item=>{
-    const searchable = [item.title,item.description,item.location,item.category].join(" ").toLocaleLowerCase();
-    return searchable.includes(search) && (!category || item.category === category);
-  });
-  if(sort === "low") results.sort((a,b)=>(a.price === "" ? Infinity : Number(a.price))-(b.price === "" ? Infinity : Number(b.price)));
-  else if(sort === "high") results.sort((a,b)=>(b.price === "" ? -Infinity : Number(b.price))-(a.price === "" ? -Infinity : Number(a.price)));
-  else results.sort((a,b)=>b.created-a.created);
 
-  if(!results.length){
-    container.innerHTML = `<div class="empty-state">${escapeHTML(search || category ? t("searchEmpty") : t("empty"))}</div>`;
-    return;
+  function setStatus(message) {
+    document.getElementById("status").textContent = message;
   }
-  container.innerHTML = results.map(item=>{
-    const image = safeImageURL(item.image);
-    const phone = item.phone.replace(/\D/g,"");
-    const whatsappURL = `https://wa.me/${phone}`;
-    return `<article class="listing-card">
-      ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<div class="listing-placeholder" aria-hidden="true">📍</div>`}
-      <div class="listing-content">
-        <span class="listing-category">${escapeHTML(item.category)}</span>
-        <h3>${escapeHTML(item.title)}</h3>
-        <p class="listing-description">${escapeHTML(item.description)}</p>
-        <p>📍 ${escapeHTML(item.location)}</p>
-        <div class="listing-price">${escapeHTML(formatPrice(item.price))}</div>
-        <a class="contact-link" href="${escapeHTML(whatsappURL)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("contactWhatsApp"))}</a>
-      </div>
-    </article>`;
-  }).join("");
-}
-function searchNow(){
-  document.getElementById("filterSearch").value = document.getElementById("mainSearch").value;
-  renderListings();
-  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
-}
-function filterCategory(category,button){
-  document.getElementById("categoryFilter").value = category;
-  document.querySelectorAll(".cat").forEach(el=>el.classList.toggle("active",el===button));
-  renderListings();
-  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
-}
-function openForm(){
-  document.getElementById("adModal").classList.add("show");
-  document.body.style.overflow = "hidden";
-  setTimeout(()=>document.getElementById("adTitle")?.focus(),50);
-}
-function closeForm(){
-  document.getElementById("adModal").classList.remove("show");
-  document.body.style.overflow = "";
-}
-function showToast(message){
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>toast.classList.remove("show"),3200);
-}
-function changeLanguage(lang){
-  currentLanguage = translations[lang] ? lang : "en";
-  document.documentElement.lang = currentLanguage;
-  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll("[data-t]").forEach(element=>{
-    const key = element.dataset.t;
-    const translated = t(key);
-    if(translated !== key) element.textContent = translated;
-  });
-  document.querySelectorAll("[data-ph]").forEach(element=>{
-    const key = element.dataset.ph;
-    element.placeholder = t(key);
-  });
-  renderListings();
-  renderShop();
-}
-document.addEventListener("DOMContentLoaded",()=>{
-  document.getElementById("year").textContent = new Date().getFullYear();
-  loadListings();
-  renderShop();
-  initPiSdk();
 
-  document.getElementById("lang").addEventListener("change",event=>changeLanguage(event.target.value));
-  ["filterSearch","categoryFilter","sortFilter"].forEach(id=>{
-    document.getElementById(id).addEventListener("input",renderListings);
-    document.getElementById(id).addEventListener("change",renderListings);
-  });
-  document.getElementById("mainSearch").addEventListener("keydown",event=>{
-    if(event.key === "Enter") searchNow();
-  });
+  function changeLanguage() {
+    currentLanguage = document.getElementById("language").value;
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
 
-  document.getElementById("adForm").addEventListener("submit",event=>{
-    event.preventDefault();
-    const form = event.currentTarget;
-    if(!form.reportValidity()) return;
-    const data = new FormData(form);
-    const phone = String(data.get("phone") || "").replace(/\D/g,"");
-    const imageInput = String(data.get("photo") || "").trim();
-    const image = imageInput ? safeImageURL(imageInput) : "";
-    if(phone.length < 7 || phone.length > 20){
-      showToast(t("invalidPhone"));
-      return;
-    }
-    if(imageInput && !image){
-      showToast(t("invalidImage"));
-      return;
-    }
-    const item = normalizeListing({
-      id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
-      title:String(data.get("title") || "").trim(),
-      category:String(data.get("category") || ""),
-      price:String(data.get("price") || "").trim(),
-      description:String(data.get("description") || "").trim(),
-      location:String(data.get("location") || "").trim(),
-      phone,image,created:Date.now()
+    document.getElementById("subtitle").textContent = t("subtitle");
+    document.getElementById("loginBtn").textContent =
+      piUser ? t("logout") : t("login");
+    document.getElementById("cartBtn").textContent = t("cart");
+    document.getElementById("welcome").textContent = t("welcome");
+    document.getElementById("intro").textContent = t("intro");
+    document.getElementById("shopTitle").textContent = t("shop");
+    document.getElementById("cartTitle").textContent = t("cartTitle");
+    document.getElementById("totalLabel").textContent = t("total");
+    document.getElementById("payBtn").textContent = t("pay");
+
+    renderProducts();
+    renderCart();
+  }
+
+  function getProductName(product) {
+    if (currentLanguage === "en") return product.en;
+    if (currentLanguage === "de") return product.de;
+    return product.name;
+  }
+
+  function renderProducts() {
+    const container = document.getElementById("products");
+    container.innerHTML = "";
+
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "product";
+
+      const picture = document.createElement("div");
+      picture.className = "picture";
+      picture.textContent = product.icon;
+
+      const name = document.createElement("h3");
+      name.textContent = getProductName(product);
+
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = product.price + " π";
+
+      const addButton = document.createElement("button");
+      addButton.textContent = t("add");
+      addButton.onclick = () => addToCart(product.id);
+
+      card.append(picture, name, price, addButton);
+      container.appendChild(card);
     });
-    if(!item){
-      showToast(t("invalidPhone"));
-      return;
-    }
-    listings.unshift(item);
-    if(!saveListings()){
-      listings.shift();
-      showToast(t("storageError"));
-      return;
-    }
-    form.reset();
-    document.getElementById("adLocation").value = "Hurghada";
-    closeForm();
-    document.getElementById("filterSearch").value = "";
-    document.getElementById("categoryFilter").value = "";
-    document.getElementById("sortFilter").value = "new";
-    renderListings();
-    showToast(t("published"));
-    document.getElementById("listings").scrollIntoView({behavior:"smooth"});
-  });
+  }
 
-  document.getElementById("adModal").addEventListener("click",event=>{
-    if(event.target.id === "adModal") closeForm();
-  });
-  document.addEventListener("keydown",event=>{
-    if(event.key === "Escape") closeForm();
-  });
-  changeLanguage(document.getElementById("lang").value);
-});
+  function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+
+    cart.push(product);
+    renderCart();
+    setStatus(t("added"));
+  }
+
+  function renderCart() {
+    const container = document.getElementById("cartItems");
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+      container.textContent = t("empty");
+    } else {
+      cart.forEach((product, index) => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const name = document.createElement("span");
+        name.textContent = getProductName(product) + " — " + product.price + " π";
+
+        const remove = document.createElement("button");
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", "Remove item");
+        remove.onclick = () => {
+          cart.splice(index, 1);
+          renderCart();
+        };
+
+        row.append(name, remove);
+        container.appendChild(row);
+      });
+    }
+
+    document.getElementById("total").textContent =
+      cart.reduce((sum, item) => sum + item.price, 0);
+  }
+
+  function showCart() {
+    document.getElementById("cartSection").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+  async function loginPi() {
+    if (!window.Pi) {
+      setStatus("Pi SDK is not available. Open this app in Pi Browser.");
+      return;
+    }
+
+    try {
+      const auth = await window.Pi.authenticate(
+        ["username", "payments"],
+        onIncompletePaymentFound
+      );
+
+      piUser = auth.user;
+      piAccessToken = auth.accessToken;
+
+      document.getElementById("loginBtn").textContent = t("logout");
+      setStatus(t("loginSuccess") + " @" + piUser.username);
+    } catch (error) {
+      setStatus(t("loginError") + (error.message || error));
+    }
+  }
+
+  function onIncompletePaymentFound(payment) {
+    console.log("Incomplete Pi payment:", payment);
+    setStatus("There is an incomplete Pi payment. Please contact support if needed.");
+  }
+
+  async function sendToBackend(url, data) {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + piAccessToken
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.error || result.message || "HTTP " + response.status);
+    }
+
+    return result;
+  }
+
+  async function payWithPi() {
+    if (!piUser || !piAccessToken) {
+      setStatus(t("loginFirst"));
+      return;
+    }
+
+    if (cart.length === 0) {
+      setStatus(t("noItems"));
+      return;
+    }
+
+    if (paymentInProgress) return;
+
+    if (!window.Pi) {
+      setStatus("Pi SDK is not available. Open this app in Pi Browser.");
+      return;
+    }
+
+    const amount = cart.reduce((sum, item) => sum + item.price, 0);
+    const orderItems = cart.map(item => ({
+      id: item.id,
+      name: getProductName(item),
+      price: item.price
+    }));
+
+    paymentInProgress = true;
+    document.getElementById("payBtn").disabled = true;
+    setStatus(t("paymentStart"));
+
+    try {
+      await window.Pi.createPayment(
+        {
+          amount: amount,
+          memo: "HURGHADA Shop Order",
+          metadata: {
+            items: orderItems,
+            username: piUser.username
+          }
+        },
+        {
+          onReadyForServerApproval: async (paymentId) => {
+            try {
+              await sendToBackend(API_APPROVE, {
+                paymentId: paymentId
+              });
+            } catch (error) {
+              setStatus(t("backendError") + error.message);
+            }
+          },
+
+          onReadyForServerCompletion: async (paymentId, txid) => {
+            try {
+              await sendToBackend(API_COMPLETE, {
+                paymentId: paymentId,
+                txid: txid
+              });
+
+              cart = [];
+              renderCart();
+              setStatus(t("paymentSuccess"));
+            } catch (error) {
+              setStatus(t("backendError") + error.message);
+            } finally {
+              paymentInProgress = false;
+              document.getElementById("payBtn").disabled = false;
+            }
+          },
+
+          onCancel: (paymentId) => {
+            console.log("Payment cancelled:", paymentId);
+            paymentInProgress = false;
+            document.getElementById("payBtn").disabled = false;
+            setStatus(t("paymentCancel"));
+          },
+
+          onError: (error, payment) => {
+            console.error("Pi payment error:", error, payment);
+            paymentInProgress = false;
+            document.getElementById("payBtn").disabled = false;
+            setStatus(t("paymentError") + (error.message || error));
+          }
+        }
+      );
+    } catch (error) {
+      paymentInProgress = false;
+      document.getElementById("payBtn").disabled = false;
+      setStatus(t("paymentError") + (error.message || error));
+    }
+  }
+
+  // Initialize Pi SDK for Testnet
+  if (window.Pi) {
+    try {
+      window.Pi.init({ version: "2.0", sandbox: true });
+    } catch (error) {
+      console.error("Pi initialization error:", error);
+    }
+  }
+
+  renderProducts();
+  renderCart();
+  changeLanguage();
 </script>
 </body>
 </html>
